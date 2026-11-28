@@ -1,0 +1,26 @@
+.mtn-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-width: 0;
+    vertical-align: middle;
+}
+
+.mtn-author__avatar {
+    flex: none;
+    display: block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.mtn-author__avatar > img {
+    display: block;
+}
+
+.mtn-author__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

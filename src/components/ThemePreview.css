@@ -1,0 +1,12 @@
+/*
+ * The theme preview (./ThemePreview.tsx): a small page in the site's
+ * colors and fonts, framed as the admin's own cards are.
+ */
+@layer payload {
+    .mtn-theme-preview {
+        overflow: hidden;
+        border: var(--stroke-width-small) solid var(--color-border);
+        border-radius: var(--radius-large);
+        box-shadow: 0 1px 2px 0 oklch(0 0 0 / 5%);
+    }
+}

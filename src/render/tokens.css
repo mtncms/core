@@ -1,0 +1,588 @@
+/*
+ * MtnCMS design tokens: the default theme.
+ *
+ * Tokens are the theme's public API, along with the `data-block`,
+ * `data-metric` and `data-tone` attributes; class names are internal and may
+ * change. Restyle a site by setting tokens on `:root` (or on any element, for
+ * just that part of the page). The styles sit in `@layer mtn`, so a site's
+ * own unlayered CSS always wins without specificity fights.
+ *
+ * There are three kinds of token:
+ *
+ * - Brand colors (`--mtn-color-primary`, `-accent`, `-background`, `-text`,
+ *   `-inverse`): what Site settings' theme fields set.
+ * - Derived colors (surface, muted text, borders, hover states): mixed from
+ *   the brand colors, so a site that sets only those still looks finished.
+ *   Set one yourself to override the mix.
+ * - A palette (`--mtn-palette-1` to `-4`) for things that are colorful by
+ *   design: quick link tiles and image placeholders, the snow report's
+ *   figures and gauges, and the hours' schedules. Site settings' "Accent
+ *   only" sets all four to the accent.
+ * - Scales (type, space, radius, shadow, motion) and component tokens
+ *   (buttons, hero, header). The header is the brand color by default;
+ *   Site settings' nav color sets `--mtn-header-background` and
+ *   `--mtn-header-text`, and
+ *   `--mtn-menu-*` for its dropdown menus.
+ *
+ * A tone (`data-tone="surface" | "inverse" | "primary" | "accent" |
+ * "palette-1"` to `"palette-4"`), on a section or a card, swaps the colors
+ * what's inside it sees, so blocks only ever use the semantic tokens and
+ * work on any background.
+ *
+ * A color (`data-color`, with the same values but "surface") on a tile, a
+ * line or a card's head sets `--mtn-swatch` and `--mtn-on-swatch` for it to
+ * be drawn in.
+ */
+
+@layer mtn.tokens {
+    :root {
+        /* Brand colors */
+        --mtn-color-primary: #14244b;
+        --mtn-color-on-primary: #ffffff;
+        --mtn-color-accent: #2a51b8;
+        --mtn-color-on-accent: #ffffff;
+        /* The accent on what's dark: a light shade of a deep accent. Site
+           settings works these out from the theme's colors. */
+        --mtn-accent-header: #b1caff;
+        --mtn-on-accent-header: #0d1a2d;
+        --mtn-accent-primary: #b1caff;
+        --mtn-on-accent-primary: #0d1a2d;
+        --mtn-accent-inverse: #b1caff;
+        --mtn-on-accent-inverse: #0d1a2d;
+        /* Accent buttons there: the accent itself wherever its label reads
+           on it, as the default's does; otherwise the shade above. */
+        --mtn-accent-fill-header: #2a51b8;
+        --mtn-on-accent-fill-header: #ffffff;
+        --mtn-accent-fill-primary: #2a51b8;
+        --mtn-on-accent-fill-primary: #ffffff;
+        --mtn-accent-fill-inverse: #2a51b8;
+        --mtn-on-accent-fill-inverse: #ffffff;
+        --mtn-color-background: #f5f6fa;
+        --mtn-color-text: #0d1a2d;
+        --mtn-color-inverse: #060c1e;
+        --mtn-color-on-inverse: #ffffff;
+
+        /* A palette for things that are colorful by design: quick link
+           tiles, image placeholders. Each pairs with dark text. */
+        --mtn-palette-1: #7fcfa9;
+        --mtn-palette-2: #ffc15e;
+        --mtn-palette-3: #c2b2ee;
+        --mtn-palette-4: #b1caff;
+        --mtn-color-on-palette: #0d1a2d;
+        /* Text on each palette color; Site settings sets these with its
+           palette, to whichever of white and dark reads */
+        --mtn-color-on-palette-1: var(--mtn-color-on-palette);
+        --mtn-color-on-palette-2: var(--mtn-color-on-palette);
+        --mtn-color-on-palette-3: var(--mtn-color-on-palette);
+        --mtn-color-on-palette-4: var(--mtn-color-on-palette);
+
+        /* Status: lifts, runs, parking, open and closed, with the text
+           on each status's badge */
+        --mtn-color-open: #12813a;
+        --mtn-color-on-open: #ffffff;
+        --mtn-color-warning: #f2b01e;
+        --mtn-color-on-warning: #1f1a10;
+        --mtn-color-closed: #b42318;
+        --mtn-color-on-closed: #ffffff;
+        /* The emergency phone number in the footer */
+        --mtn-color-emergency: var(--mtn-color-closed);
+        --mtn-color-on-emergency: #ffffff;
+
+        /* The snow report: the news in the brand color, its colors from the
+           palette (the snow figures and each gauge), the
+           forecast's temperature
+           bars (cold to warm), the chance of snow or rain, and terrain
+           park feature sizes */
+        --mtn-report-snow: var(--mtn-palette-4);
+        --mtn-report-on-snow: var(--mtn-color-on-palette-4);
+        --mtn-report-news: var(--mtn-color-primary);
+        /* The weather now, on a card in the brand color */
+        --mtn-report-weather: linear-gradient(
+            150deg,
+            var(--mtn-color-primary-base),
+            color-mix(
+                in oklab,
+                var(--mtn-color-primary-base) 75%,
+                var(--mtn-palette-4)
+            )
+        );
+        --mtn-report-weather-text: var(--mtn-color-on-primary-base);
+        /* Weather icons: sun, snow and rain, storms, and the rest. The colors
+           of the weather, not the site's, so the theme doesn't change them */
+        --mtn-weather-sun: #f5b301;
+        --mtn-weather-wet: var(--mtn-color-precipitation);
+        --mtn-weather-storm: #4338ca;
+        --mtn-weather-cloud: #7b8794;
+        /* The hours block's weekly schedules, on tiles like the snow
+           figures */
+        --mtn-hours-schedule: var(--mtn-palette-1);
+        --mtn-hours-on-schedule: var(--mtn-color-on-palette-1);
+        /* Powder alerts: the snowfall chosen to be texted at, in the snow
+           figures' color */
+        --mtn-powder-alerts-amount: var(--mtn-report-snow);
+        --mtn-powder-alerts-on-amount: var(--mtn-report-on-snow);
+        /* Webcams: their images' shape in the gallery, and what's behind
+           one opened large */
+        --mtn-webcam-aspect: 16 / 9;
+        --mtn-webcam-backdrop: rgb(5 14 26 / 0.9);
+        --mtn-gauge-color: var(--mtn-color-primary);
+        --mtn-gauge-lifts: var(--mtn-palette-1);
+        --mtn-gauge-runs: var(--mtn-palette-4);
+        --mtn-gauge-groomed: var(--mtn-palette-3);
+        --mtn-gauge-parks: var(--mtn-palette-2);
+        --mtn-gauge-trails: var(--mtn-palette-4);
+        --mtn-gauge-track: var(--mtn-color-border);
+        --mtn-color-cold: #3b82f6;
+        --mtn-color-warm: #f97316;
+        --mtn-color-precipitation: #1460d2;
+        --mtn-color-park: #e8590c;
+        --mtn-color-on-park: #ffffff;
+
+        /* Trail difficulty (North American signs) */
+        --mtn-color-beginner: #12913a;
+        --mtn-color-intermediate: #1460d2;
+        --mtn-color-advanced: #0d1a2d;
+        /* European pistes: green, blue, red and black circles */
+        --mtn-color-eu-beginner: var(--mtn-color-beginner);
+        --mtn-color-eu-intermediate: var(--mtn-color-intermediate);
+        --mtn-color-eu-advanced: #c81e1e;
+        --mtn-color-eu-expert: #0d1a2d;
+
+        /* Typefaces */
+        --mtn-font-sans:
+            "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI",
+            Roboto, sans-serif;
+        --mtn-font-display:
+            "Barlow Condensed", "Arial Narrow", "Roboto Condensed",
+            var(--mtn-font-sans);
+        --mtn-font-display-weight: 700;
+        --mtn-font-display-transform: uppercase;
+        --mtn-font-display-tracking: 0.01em;
+        --mtn-font-display-leading: 0.95;
+        /* Each font scaled to the defaults' proportions, so another one,
+           or a site's own, comes out about the same size: body text by
+           its x-height (Inter's), headings by their capitals' height
+           (Barlow Condensed's). Fallbacks shown while a font loads match
+           too. */
+        --mtn-font-sans-adjust: ex-height 0.546;
+        --mtn-font-display-adjust: cap-height 0.7;
+        --mtn-font-label-transform: uppercase;
+        --mtn-font-label-tracking: 0.08em;
+
+        /* Type scale: fluid between 360px and 1280px wide viewports */
+        --mtn-text-xs: 0.75rem;
+        --mtn-text-sm: 0.875rem;
+        --mtn-text-base: clamp(1rem, 0.96rem + 0.17vw, 1.0625rem);
+        --mtn-text-lg: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
+        --mtn-text-xl: clamp(1.25rem, 1.15rem + 0.43vw, 1.5rem);
+        --mtn-text-2xl: clamp(1.625rem, 1.43rem + 0.87vw, 2.125rem);
+        --mtn-text-3xl: clamp(2rem, 1.67rem + 1.43vw, 2.875rem);
+        --mtn-text-4xl: clamp(2.5rem, 1.93rem + 2.5vw, 4rem);
+        --mtn-text-5xl: clamp(3rem, 2.05rem + 4.2vw, 5.75rem);
+
+        /* Space: a 4px grid, plus fluid section spacing */
+        --mtn-space-1: 4px;
+        --mtn-space-2: 8px;
+        --mtn-space-3: 12px;
+        --mtn-space-4: 16px;
+        --mtn-space-5: 24px;
+        --mtn-space-6: 32px;
+        --mtn-space-7: 48px;
+        --mtn-space-8: 64px;
+        --mtn-space-9: 96px;
+        --mtn-section-space: clamp(40px, 4.5vw, 64px);
+
+        /* Layout */
+        --mtn-max-width: 1240px;
+        --mtn-prose-width: 42rem;
+        --mtn-gutter: clamp(16px, 4vw, 40px);
+
+        /* Shape and depth */
+        --mtn-radius-sm: 4px;
+        --mtn-radius: 6px;
+        --mtn-radius-lg: 14px;
+        --mtn-radius-pill: 999px;
+        /* Raised panels' only edge: with a hairline, so they still stand
+           out on a white page, where raised is white too */
+        --mtn-shadow-sm:
+            0 0 0 1px rgb(15 29 51 / 0.07), 0 1px 3px rgb(15 29 51 / 0.1);
+        --mtn-shadow:
+            0 1px 2px rgb(15 29 51 / 0.06), 0 6px 20px rgb(15 29 51 / 0.1);
+        --mtn-shadow-lg:
+            0 2px 4px rgb(15 29 51 / 0.06), 0 18px 48px rgb(15 29 51 / 0.18);
+
+        /* Motion */
+        --mtn-duration: 160ms;
+        --mtn-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+        /* Buttons */
+        --mtn-button-font: var(--mtn-font-display);
+        --mtn-button-font-adjust: var(--mtn-font-display-adjust);
+        --mtn-button-size: 1.0625rem;
+        --mtn-button-weight: 700;
+        --mtn-button-transform: uppercase;
+        --mtn-button-tracking: 0.06em;
+        --mtn-button-radius: var(--mtn-radius-pill);
+        --mtn-button-padding: 0.7em 1.4em;
+
+        /* Hero */
+        --mtn-hero-min-height: min(75svh, 750px);
+        /* Every other page's header with a photo: well short of the hero */
+        --mtn-page-header-min-height: calc(var(--mtn-hero-min-height) * 0.53);
+        /* Above and below its heading */
+        --mtn-page-header-space: clamp(32px, 3.5vw, 48px);
+        /* Between it and the page's content: less than between sections */
+        --mtn-page-header-content-space: clamp(32px, 3.5vw, 48px);
+        /* The photo gallery's photos */
+        --mtn-gallery-height: clamp(220px, 56vw, 560px);
+        --mtn-hero-overlay: linear-gradient(
+            to top,
+            rgb(5 14 26 / 0.78) 0%,
+            rgb(5 14 26 / 0.35) 45%,
+            rgb(5 14 26 / 0.1) 100%
+        );
+
+        /* Header: the brand color by default */
+        --mtn-header-background: var(--mtn-color-primary);
+        --mtn-header-text: var(--mtn-color-on-primary);
+        --mtn-header-hover: var(--mtn-accent-header);
+        /* Its logo fits in both, keeping its shape: a square or stacked one
+           is as tall as the height, a wide one as wide as the width */
+        --mtn-header-logo-max-height: 48px;
+        --mtn-header-logo-max-width: 180px;
+        /* Its dropdown menus: the header's colors by default */
+        --mtn-menu-background: var(--mtn-header-background);
+        --mtn-menu-text: var(--mtn-header-text);
+        --mtn-menu-hover: var(--mtn-header-hover);
+        --mtn-utility-background: var(--mtn-color-inverse);
+        --mtn-utility-text: var(--mtn-color-on-inverse);
+        /* The bar's open and closed dots: bright, to read on a dark bar */
+        --mtn-utility-open: #34c759;
+        --mtn-utility-closed: #ff453a;
+    }
+
+    /* Phones and small tablets: a shorter photo hero, and a page header
+       nearer its height, so the photo still shows on a narrow screen */
+    @media (max-width: 899px) {
+        :root {
+            --mtn-hero-min-height: min(46svh, 375px);
+            --mtn-page-header-min-height: calc(
+                var(--mtn-hero-min-height) * 0.6
+            );
+        }
+    }
+
+    /* Headings take the brand color on the page itself. */
+    :root {
+        --mtn-color-heading: var(--mtn-color-primary);
+        /* Accent buttons on the page: the accent */
+        --mtn-color-accent-fill: var(--mtn-color-accent);
+        --mtn-color-on-accent-fill: var(--mtn-color-on-accent);
+        /* Cards and panels that sit on the page */
+        --mtn-color-raised: color-mix(
+            in oklab,
+            var(--mtn-color-background) 30%,
+            white
+        );
+        /* A card set into a colored one, in the page's colors: as raised
+           as a card on the page, and black in dark mode. */
+        --mtn-color-inset: var(--mtn-color-raised);
+    }
+
+    /*
+     * Tones. Each swaps the base colors; the derived ones below follow. The
+     * header works the same way, from its own tokens.
+     */
+
+    [data-tone],
+    .mtn-header {
+        --mtn-color-heading: var(--mtn-color-text);
+        --mtn-color-raised: color-mix(
+            in oklab,
+            var(--mtn-color-text) 7%,
+            var(--mtn-color-background)
+        );
+    }
+
+    /* Raised is always a little lighter than the color it's on, as on the
+       page: mixing in the text darkens a light color (Light, the palette),
+       so a card there would look sunk into it. */
+    @supports (color: oklch(from red l c h)) {
+        [data-tone],
+        .mtn-header {
+            --mtn-color-raised: oklch(
+                from var(--mtn-color-background) min(1, l + 0.07) c h
+            );
+        }
+    }
+
+    .mtn-header {
+        --mtn-color-background: var(--mtn-header-background);
+        --mtn-color-text: var(--mtn-header-text);
+        --mtn-color-primary: var(--mtn-header-text);
+        --mtn-color-on-primary: var(--mtn-header-background);
+        --mtn-color-accent: var(--mtn-accent-header);
+        --mtn-color-on-accent: var(--mtn-on-accent-header);
+        --mtn-color-accent-fill: var(--mtn-accent-fill-header);
+        --mtn-color-on-accent-fill: var(--mtn-on-accent-fill-header);
+    }
+
+    /* Light: the page's own text and brand color, even on a card in a
+       colored section */
+    [data-tone="surface"] {
+        --mtn-color-background: var(--mtn-color-surface-base);
+        --mtn-color-text: var(--mtn-color-text-base);
+        --mtn-color-primary: var(--mtn-color-primary-base);
+        --mtn-color-on-primary: var(--mtn-color-on-primary-base);
+        --mtn-color-accent: var(--mtn-color-accent-base);
+        --mtn-color-on-accent: var(--mtn-color-on-accent-base);
+        --mtn-color-accent-fill: var(--mtn-color-accent-fill-base);
+        --mtn-color-on-accent-fill: var(--mtn-color-on-accent-fill-base);
+    }
+
+    [data-tone="inverse"] {
+        --mtn-color-background: var(--mtn-color-inverse);
+        --mtn-color-text: var(--mtn-color-on-inverse);
+        --mtn-color-accent: var(--mtn-accent-inverse);
+        --mtn-color-on-accent: var(--mtn-on-accent-inverse);
+        --mtn-color-accent-fill: var(--mtn-accent-fill-inverse);
+        --mtn-color-on-accent-fill: var(--mtn-on-accent-fill-inverse);
+    }
+
+    [data-tone="primary"] {
+        --mtn-color-background: var(--mtn-color-primary-base);
+        --mtn-color-text: var(--mtn-color-on-primary-base);
+        --mtn-color-accent: var(--mtn-accent-primary);
+        --mtn-color-on-accent: var(--mtn-on-accent-primary);
+        --mtn-color-accent-fill: var(--mtn-accent-fill-primary);
+        --mtn-color-on-accent-fill: var(--mtn-on-accent-fill-primary);
+    }
+
+    /* The accent: what stands out on it is its own text color. Trail signs
+       get an outline, the blue one being close to a deep accent. */
+    [data-tone="accent"] {
+        --mtn-color-background: var(--mtn-color-accent-base);
+        --mtn-color-text: var(--mtn-color-on-accent-base);
+        --mtn-color-accent: var(--mtn-color-on-accent-base);
+        --mtn-color-on-accent: var(--mtn-color-accent-base);
+        --mtn-color-accent-fill: var(--mtn-color-on-accent-base);
+        --mtn-color-on-accent-fill: var(--mtn-color-accent-base);
+        --mtn-sign-stroke: #ffffff;
+        --mtn-sign-stroke-width: 1.25;
+    }
+
+    [data-tone="palette-1"] {
+        --mtn-color-background: var(--mtn-palette-1);
+        --mtn-color-text: var(--mtn-color-on-palette-1);
+    }
+
+    [data-tone="palette-2"] {
+        --mtn-color-background: var(--mtn-palette-2);
+        --mtn-color-text: var(--mtn-color-on-palette-2);
+    }
+
+    [data-tone="palette-3"] {
+        --mtn-color-background: var(--mtn-palette-3);
+        --mtn-color-text: var(--mtn-color-on-palette-3);
+    }
+
+    [data-tone="palette-4"] {
+        --mtn-color-background: var(--mtn-palette-4);
+        --mtn-color-text: var(--mtn-color-on-palette-4);
+    }
+
+    /* The page's accent, even on a palette card in a dark section */
+    [data-tone^="palette-"] {
+        --mtn-color-accent: var(--mtn-color-accent-base);
+        --mtn-color-on-accent: var(--mtn-color-on-accent-base);
+        --mtn-color-accent-fill: var(--mtn-color-accent-fill-base);
+        --mtn-color-on-accent-fill: var(--mtn-color-on-accent-fill-base);
+    }
+
+    /* The site header's colors ("Nav color" in the admin) */
+    [data-tone="header"] {
+        --mtn-color-background: var(--mtn-header-background);
+        --mtn-color-text: var(--mtn-header-text);
+        --mtn-color-accent: var(--mtn-accent-header);
+        --mtn-color-on-accent: var(--mtn-on-accent-header);
+        --mtn-color-accent-fill: var(--mtn-accent-fill-header);
+        --mtn-color-on-accent-fill: var(--mtn-on-accent-fill-header);
+    }
+
+    /* On a color, buttons, links and black trail signs are in its text
+       color. */
+    [data-tone]:not([data-tone="surface"]) {
+        --mtn-color-primary: var(--mtn-color-text);
+        --mtn-color-on-primary: var(--mtn-color-background);
+        --mtn-color-advanced: var(--mtn-color-text);
+        --mtn-color-eu-expert: var(--mtn-color-text);
+        --mtn-sign-black-number: var(--mtn-color-background);
+    }
+
+    /* Colors to draw a tile, a line or a card's head in. The brand color
+       and the accent follow the tone, like buttons. */
+    [data-color="inverse"] {
+        --mtn-swatch: var(--mtn-color-inverse);
+        --mtn-on-swatch: var(--mtn-color-on-inverse);
+    }
+
+    [data-color="primary"] {
+        --mtn-swatch: var(--mtn-color-primary);
+        --mtn-on-swatch: var(--mtn-color-on-primary);
+    }
+
+    [data-color="accent"] {
+        --mtn-swatch: var(--mtn-color-accent);
+        --mtn-on-swatch: var(--mtn-color-on-accent);
+    }
+
+    [data-color="palette-1"] {
+        --mtn-swatch: var(--mtn-palette-1);
+        --mtn-on-swatch: var(--mtn-color-on-palette-1);
+    }
+
+    [data-color="palette-2"] {
+        --mtn-swatch: var(--mtn-palette-2);
+        --mtn-on-swatch: var(--mtn-color-on-palette-2);
+    }
+
+    [data-color="palette-3"] {
+        --mtn-swatch: var(--mtn-palette-3);
+        --mtn-on-swatch: var(--mtn-color-on-palette-3);
+    }
+
+    [data-color="palette-4"] {
+        --mtn-swatch: var(--mtn-palette-4);
+        --mtn-on-swatch: var(--mtn-color-on-palette-4);
+    }
+
+    /*
+     * Derived colors. Declared on every tone as well as the root, so they're
+     * mixed from the colors in effect there.
+     */
+    :root,
+    [data-tone],
+    .mtn-header {
+        --mtn-color-surface: color-mix(
+            in oklab,
+            var(--mtn-color-text) 5%,
+            var(--mtn-color-background)
+        );
+        --mtn-color-muted: color-mix(
+            in oklab,
+            var(--mtn-color-text) 72%,
+            var(--mtn-color-background)
+        );
+        --mtn-color-border: color-mix(
+            in oklab,
+            var(--mtn-color-text) 14%,
+            var(--mtn-color-background)
+        );
+        /* Controls' and form fields' edges: 3:1 against the background,
+           on light and dark sections alike */
+        --mtn-color-border-strong: color-mix(
+            in oklab,
+            var(--mtn-color-text) 50%,
+            var(--mtn-color-background)
+        );
+        /* Toward the background: the brand color is often close to the
+           text (navy and near-black), and on a color it is the text */
+        --mtn-color-primary-hover: color-mix(
+            in oklab,
+            var(--mtn-color-primary) 85%,
+            var(--mtn-color-background)
+        );
+        --mtn-color-accent-hover: color-mix(
+            in oklab,
+            var(--mtn-color-accent) 85%,
+            black
+        );
+        --mtn-color-accent-fill-hover: color-mix(
+            in oklab,
+            var(--mtn-color-accent-fill) 85%,
+            black
+        );
+        --mtn-color-primary-subtle: color-mix(
+            in oklab,
+            var(--mtn-color-primary) 10%,
+            var(--mtn-color-background)
+        );
+        /* Selected text: a tint of the brand color that the text still
+           reads on, here and on dark pages and sections. Translucent, as
+           Safari swaps an opaque selection color for the most transparent
+           one that looks the same on white, which barely shows on a dark
+           section. */
+        --mtn-color-selection: color-mix(
+            in oklab,
+            var(--mtn-color-primary) 28%,
+            transparent
+        );
+        --mtn-color-focus: var(--mtn-color-primary);
+        --mtn-link: var(--mtn-color-primary);
+    }
+
+    /* On a color the brand color is the text, so the selection is a wash of
+       it rather than a tint: a stronger one, or on a deep color it's only a
+       little lighter than the section */
+    [data-tone]:not([data-tone="surface"]),
+    .mtn-header {
+        --mtn-color-selection: color-mix(
+            in oklab,
+            var(--mtn-color-primary) 42%,
+            transparent
+        );
+    }
+
+    /*
+     * The page's own colors, kept for tones: inside a dark section,
+     * `--mtn-color-primary` means "the button color here", so tones read the
+     * brand color from these.
+     */
+    :root {
+        --mtn-color-surface-base: color-mix(
+            in oklab,
+            var(--mtn-color-primary) 9%,
+            var(--mtn-color-background)
+        );
+        --mtn-color-primary-base: var(--mtn-color-primary);
+        --mtn-color-on-primary-base: var(--mtn-color-on-primary);
+        --mtn-color-accent-base: var(--mtn-color-accent);
+        --mtn-color-on-accent-base: var(--mtn-color-on-accent);
+        --mtn-color-accent-fill-base: var(--mtn-color-accent-fill);
+        --mtn-color-on-accent-fill-base: var(--mtn-color-on-accent-fill);
+        --mtn-color-text-base: var(--mtn-color-text);
+        /* Black trail signs, for what's back in the page's colors */
+        --mtn-color-advanced-base: var(--mtn-color-advanced);
+        --mtn-color-eu-expert-base: var(--mtn-color-eu-expert);
+        /* Behind the figures when the theme is Accent only */
+        --mtn-color-accent-tint: color-mix(
+            in oklab,
+            var(--mtn-color-accent-base) 13%,
+            var(--mtn-color-background)
+        );
+    }
+
+    /* Increase Contrast: muted text, borders and control edges mixed
+       closer to the text color */
+    @media (prefers-contrast: more) {
+        :root,
+        [data-tone],
+        .mtn-header {
+            --mtn-color-muted: color-mix(
+                in oklab,
+                var(--mtn-color-text) 88%,
+                var(--mtn-color-background)
+            );
+            --mtn-color-border: color-mix(
+                in oklab,
+                var(--mtn-color-text) 50%,
+                var(--mtn-color-background)
+            );
+            --mtn-color-border-strong: color-mix(
+                in oklab,
+                var(--mtn-color-text) 70%,
+                var(--mtn-color-background)
+            );
+        }
+    }
+}

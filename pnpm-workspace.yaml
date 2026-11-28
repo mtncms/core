@@ -1,0 +1,10 @@
+# Trusted packages allowed to run install/build scripts (pnpm blocks these by
+# default). esbuild is used by tsx/vitest.
+allowBuilds:
+    esbuild: true
+    unrs-resolver: true
+
+# Patched versions of transitive dependencies with security advisories,
+# until the packages that bring them in update.
+overrides:
+    "dompurify@<3.4.16": "^3.4.16"

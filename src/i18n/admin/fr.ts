@@ -1,0 +1,804 @@
+/**
+ * MtnCMS's admin in French. Keys are the English (see `en.ts`); keep the
+ * {placeholders}.
+ */
+
+import type { AdminMessages } from "./index.ts";
+
+export const fr: AdminMessages = {
+    // Labels, descriptions and options
+    Page: "Page",
+    Pages: "Pages",
+    Content: "Contenu",
+    Title: "Titre",
+    Slug: "Adresse",
+    "The page's address. Leave empty to make one from the title.":
+        "L'adresse de la page. Laissez vide pour la créer à partir du titre.",
+    Layout: "Mise en page",
+    Layouts: "Mises en page",
+    "Page header": "En-tête de page",
+    "Page headers": "En-têtes de page",
+    Headers: "En-têtes",
+    Heading: "Titre",
+    "Leave empty to use the page's title.":
+        "Laissez vide pour utiliser le titre de la page.",
+    Subheading: "Sous-titre",
+    Image: "Image",
+    Background: "Arrière-plan",
+    None: "Aucun",
+    Light: "Clair",
+    Dark: "Foncé",
+    "Nav color": "Couleur de navigation",
+    Hero: "Bannière d'accueil",
+    Heroes: "Bannières d'accueil",
+    "Show today's conditions": "Afficher les conditions du jour",
+    "Conditions card": "Carte des conditions",
+    "What's open": "Ce qui est ouvert",
+    "Runs open (summer trails in summer)": "Pistes ouvertes (sentiers en été)",
+    "Conditions card color": "Couleur de la carte des conditions",
+    "Conditions card link": "Lien de la carte des conditions",
+    Label: "Libellé",
+    "Link to": "Lien vers",
+    "Page on this site": "Page de ce site",
+    URL: "URL",
+    "Webcams link": "Lien des webcams",
+    "Section heading links": "Liens des titres de section",
+    Runs: "Pistes",
+    "Summer trails": "Sentiers d'été",
+    "Brand color": "Couleur de la marque",
+    "Quick links": "Liens rapides",
+    Colors: "Couleurs",
+    Color: "Couleur",
+    "Card color": "Couleur de la carte",
+    "Link text": "Texte du lien",
+    Accent: "Accent",
+    Items: "Éléments",
+    Link: "Lien",
+    Links: "Liens",
+    Icon: "Icône",
+    Ticket: "Billet",
+    "Trail map": "Plan des pistes",
+    Snowflake: "Flocon",
+    Snowfall: "Chutes de neige",
+    Lift: "Remontée",
+    Mountain: "Montagne",
+    Lessons: "Cours",
+    Lodging: "Hébergement",
+    Hours: "Horaires",
+    Webcam: "Webcam",
+    Dining: "Restauration",
+    Calendar: "Calendrier",
+    Shuttle: "Navette",
+    Parking: "Parking",
+    Après: "Après-ski",
+    Location: "Lieu",
+    Jobs: "Emplois",
+    Bike: "Vélo",
+    Groups: "Groupes",
+    Gift: "Cadeau",
+    Shop: "Boutique",
+    Weather: "Météo",
+    Information: "Information",
+    Email: "E-mail",
+    Phone: "Téléphone",
+    "Rich Text": "Texte enrichi",
+    Card: "Carte",
+    Cards: "Cartes",
+    Body: "Corps",
+    "Photo height": "Hauteur de la photo",
+    Short: "Basse",
+    Tall: "Haute",
+    "Mountain stats": "Chiffres clés",
+    Stat: "Chiffre",
+    Stats: "Chiffres",
+    Value: "Valeur",
+    Unit: "Unité",
+    Quote: "Citation",
+    Quotes: "Citations",
+    Detail: "Précision",
+    "Photo gallery": "Galerie photos",
+    "Photo galleries": "Galeries photos",
+    Photos: "Photos",
+    Button: "Bouton",
+    "Allow opening photos in full screen":
+        "Permettre d'ouvrir les photos en plein écran",
+    Video: "Vidéo",
+    Videos: "Vidéos",
+    "Video link": "Lien de la vidéo",
+    "A YouTube or Vimeo link.": "Un lien YouTube ou Vimeo.",
+    Shape: "Format",
+    Automatic: "Automatique",
+    "Widescreen (16:9)": "Grand écran (16:9)",
+    "Classic (4:3)": "Classique (4:3)",
+    "Vertical (9:16)": "Vertical (9:16)",
+    "Cover image": "Image de couverture",
+    "Leave empty for the video's own thumbnail.":
+        "Laissez vide pour utiliser la miniature de la vidéo.",
+    Caption: "Légende",
+    Embed: "Intégration",
+    Embeds: "Intégrations",
+    "Embed link": "Lien à intégrer",
+    "The address of the page to show, from the provider's embed or iframe code.":
+        "L'adresse de la page à afficher, tirée du code d'intégration ou iframe du fournisseur.",
+    "Fixed height": "Hauteur fixe",
+    Square: "Carré",
+    "Height (px)": "Hauteur (px)",
+    Permissions: "Autorisations",
+    "What the page may ask the visitor's browser for. Only give what it needs.":
+        "Ce que la page peut demander au navigateur du visiteur. N'accordez que le nécessaire.",
+    "Full screen": "Plein écran",
+    Payment: "Paiement",
+    Microphone: "Microphone",
+    "Copy to clipboard": "Copier dans le presse-papiers",
+    Logos: "Logos",
+    Size: "Taille",
+    "For logos in more than one size, add a block for each.":
+        "Pour des logos de plusieurs tailles, ajoutez un bloc pour chaque taille.",
+    Small: "Petite",
+    Medium: "Moyenne",
+    Large: "Grande",
+    Logo: "Logo",
+    Name: "Nom",
+    Url: "URL",
+    FAQ: "FAQ",
+    FAQs: "FAQ",
+    Question: "Question",
+    Questions: "Questions",
+    Answer: "Réponse",
+    "Map and directions": "Carte et itinéraire",
+    "Maps and directions": "Cartes et itinéraires",
+    "Shows the address from Site settings.":
+        "Affiche l'adresse des paramètres du site.",
+    "Show Directions": "Afficher l'itinéraire",
+    "Show Map": "Afficher la carte",
+    "Google Maps link": "Lien Google Maps",
+    "Paste the resort's Google Maps link to pin the map and directions to the right spot. Leave empty to use the address.":
+        "Collez le lien Google Maps de la station pour que la carte et l'itinéraire mènent au bon endroit. Laissez vide pour utiliser l'adresse.",
+    "Lifts open": "Remontées ouvertes",
+    "Runs groomed": "Pistes damées",
+    "Terrain parks open": "Snowparks ouverts",
+    "Recent snow (best period)": "Neige récente (meilleure période)",
+    "Overnight snow": "Neige de la nuit",
+    "24h snow": "Neige sur 24 h",
+    "48h snow": "Neige sur 48 h",
+    "7-day snow": "Neige sur 7 jours",
+    "Season snow": "Neige de la saison",
+    "Base depth": "Sous-couche",
+    "Conditions report": "Bulletin des conditions",
+    "Conditions reports": "Bulletins des conditions",
+    Sections: "Sections",
+    "Snow and terrain parks are left out in summer.":
+        "La neige et les snowparks sont masqués en été.",
+    News: "Actualités",
+    Snow: "Neige",
+    "Snow metrics": "Données d'enneigement",
+    Lifts: "Remontées",
+    "Runs/Trails": "Pistes/Sentiers",
+    "Terrain parks": "Snowparks",
+    Season: "Saison",
+    "The site's season": "La saison du site",
+    "Always winter": "Toujours l'hiver",
+    "Always summer": "Toujours l'été",
+    "Show last updated times": "Afficher les heures de mise à jour",
+    "Show summary row": "Afficher la ligne de résumé",
+    "Show Regular Hours": "Afficher les horaires habituels",
+    "Show Calendar": "Afficher le calendrier",
+    "Show Calendar Events": "Afficher les événements dans le calendrier",
+    "Show Amenity Hours": "Afficher les horaires des services",
+    Amenities: "Services",
+    "Which amenities' hours to show, in this order. Leave empty to show every one that keeps hours.":
+        "Les services dont afficher les horaires, dans cet ordre. Laissez vide pour afficher tous ceux qui ont des horaires.",
+    Amenity: "Service",
+    "Trail maps": "Plans des pistes",
+    Map: "Plan",
+    "MtnManager (interactive)": "MtnManager (interactif)",
+    "Uploaded image": "Image importée",
+    "Leave empty to use its name in MtnManager.":
+        "Laissez vide pour utiliser son nom dans MtnManager.",
+    "Map to download": "Plan à télécharger",
+    "A PDF or full-size image, downloaded from a button beside the map.":
+        "Un PDF ou une image en taille réelle, téléchargé depuis un bouton à côté du plan.",
+    "Maximum height": "Hauteur maximale",
+    "In pixels.": "En pixels.",
+    Webcams: "Webcams",
+    "Every MtnManager webcam": "Toutes les webcams MtnManager",
+    "New ones show up on their own. Turn off to choose which to show.":
+        "Les nouvelles apparaissent d'elles-mêmes. Désactivez pour choisir celles à afficher.",
+    Cameras: "Caméras",
+    "Cameras with an image address, shown after MtnManager's. With every webcam turned off, choose MtnManager's here too, in the order to show them.":
+        "Des caméras avec une adresse d'image, affichées après celles de MtnManager. Si toutes les webcams sont désactivées, choisissez aussi ici celles de MtnManager, dans l'ordre d'affichage.",
+    "Each camera's name and image address.":
+        "Le nom et l'adresse d'image de chaque caméra.",
+    Camera: "Caméra",
+    "Image address": "Adresse de l'image",
+    "An address that always serves the camera's newest image.":
+        "Une adresse qui sert toujours la dernière image de la caméra.",
+    Elevation: "Altitude",
+    Meters: "Mètres",
+    Feet: "Pieds",
+    "Show the last daylight image at night":
+        "Afficher la nuit la dernière image de jour",
+    "Show Area": "Afficher le secteur",
+    "Show Features": "Afficher les modules",
+    Grid: "Grille",
+    "Full width": "Pleine largeur",
+    "Terrain park": "Snowpark",
+    "Mountain highlights": "Temps forts de la montagne",
+    Run: "Piste",
+    "Summer trail": "Sentier d'été",
+    Photo: "Photo",
+    "Leave empty to use the photos from MtnManager.":
+        "Laissez vide pour utiliser les photos de MtnManager.",
+    "Parking status": "État des parkings",
+    "News feed": "Fil d'actualités",
+    "News feeds": "Fils d'actualités",
+    Lists: "Listes",
+    Limit: "Nombre maximum",
+    "Events list": "Liste d'événements",
+    "Events lists": "Listes d'événements",
+    Category: "Catégorie",
+    "Leave empty to show every category.":
+        "Laissez vide pour afficher toutes les catégories.",
+    "Race or competition": "Course ou compétition",
+    "Music and après": "Musique et après-ski",
+    Family: "Famille",
+    "Lessons and clinics": "Cours et stages",
+    "Food and drink": "Gastronomie",
+    Community: "Vie locale",
+    Other: "Autre",
+    "Amenities directory": "Annuaire des services",
+    "Amenities directories": "Annuaires des services",
+    Categories: "Catégories",
+    "Leave empty to show every amenity.":
+        "Laissez vide pour afficher tous les services.",
+    Lodges: "Chalets",
+    Restaurants: "Restaurants",
+    Coffee: "Cafés",
+    Bars: "Bars",
+    Hotels: "Hôtels",
+    "Ski school": "École de ski",
+    Rentals: "Location de matériel",
+    Retail: "Boutiques",
+    Tickets: "Billetterie",
+    Childcare: "Garderie",
+    Tubing: "Snowtubing",
+    Skating: "Patinage",
+    Lockers: "Casiers",
+    "Pricing table": "Tableau des tarifs",
+    "Pricing tables": "Tableaux des tarifs",
+    "Leave empty to show every product.":
+        "Laissez vide pour afficher tous les produits.",
+    "Lift tickets": "Forfaits",
+    "Season passes": "Forfaits saison",
+    Packages: "Packs",
+    "Gift cards": "Cartes cadeaux",
+    Products: "Produits",
+    "Or pick products to show, in this order, e.g. to compare passes.":
+        "Ou choisissez les produits à afficher, dans cet ordre, par exemple pour comparer des forfaits.",
+    "Programs list": "Liste de programmes",
+    "Programs lists": "Listes de programmes",
+    "Leave empty to show every program.":
+        "Laissez vide pour afficher tous les programmes.",
+    Audience: "Public",
+    "By the program's ages: kids up to 12, teens 13–17, adults 18 and up. Programs without ages show for everyone. Leave empty for every age.":
+        "Selon l'âge du programme : enfants jusqu'à 12 ans, ados de 13 à 17 ans, adultes dès 18 ans. Les programmes sans âge s'affichent pour tous. Laissez vide pour tous les âges.",
+    Kids: "Enfants",
+    Teens: "Ados",
+    Adults: "Adultes",
+    Sport: "Sport",
+    "Leave empty for every sport.": "Laissez vide pour tous les sports.",
+    "Leave empty for every season. Programs that run all year show in both.":
+        "Laissez vide pour toutes les saisons. Les programmes proposés toute l'année apparaissent dans les deux.",
+    "Camps and clinics": "Camps et stages",
+    "Tours and guiding": "Sorties guidées",
+    "Jobs list": "Liste d'offres d'emploi",
+    "Jobs lists": "Listes d'offres d'emploi",
+    "Newsletter sign-up": "Inscription à la newsletter",
+    "Newsletter sign-ups": "Inscriptions à la newsletter",
+    "Sign-ups": "Inscriptions",
+    "Action Url": "URL d'action",
+    "The form action URL from your email tool's embedded sign-up form (Mailchimp, Constant Contact…).":
+        "L'URL d'action du formulaire d'inscription intégré de votre outil d'e-mailing (Mailchimp, Constant Contact…).",
+    "Email Field Name": "Nom du champ e-mail",
+    "Button Label": "Libellé du bouton",
+    "Powder alerts sign-up": "Inscription aux alertes neige",
+    "Powder alerts sign-ups": "Inscriptions aux alertes neige",
+    Text: "Texte",
+    "Snowfall amounts": "Hauteurs de neige",
+    Countries: "Pays",
+    "United States (+1)": "États-Unis (+1)",
+    "Canada (+1)": "Canada (+1)",
+    "Switzerland (+41)": "Suisse (+41)",
+    "France (+33)": "France (+33)",
+    "Italy (+39)": "Italie (+39)",
+    "Austria (+43)": "Autriche (+43)",
+    "Germany (+49)": "Allemagne (+49)",
+    "Spain (+34)": "Espagne (+34)",
+    "Andorra (+376)": "Andorre (+376)",
+    "United Kingdom (+44)": "Royaume-Uni (+44)",
+    "Norway (+47)": "Norvège (+47)",
+    "Sweden (+46)": "Suède (+46)",
+    "Finland (+358)": "Finlande (+358)",
+    "Japan (+81)": "Japon (+81)",
+    "New Zealand (+64)": "Nouvelle-Zélande (+64)",
+    "Australia (+61)": "Australie (+61)",
+    Overview: "Aperçu",
+    Description: "Description",
+    "Meta Image": "Image de partage",
+    "Maximum upload file size: 12MB. Recommended file size for images is <500KB.":
+        "Taille maximale du fichier : 12 Mo. Taille recommandée pour les images : moins de 500 Ko.",
+    Preview: "Aperçu",
+    "News article": "Actualité",
+    "The news article's address under /news. Leave empty to make one from the title.":
+        "L'adresse de l'actualité sous /news. Laissez vide pour la créer à partir du titre.",
+    "Published At": "Publié le",
+    Author: "Auteur",
+    Excerpt: "Extrait",
+    Event: "Événement",
+    Events: "Événements",
+    "The event's address under /events. Leave empty to make one from the title.":
+        "L'adresse de l'événement sous /events. Laissez vide pour la créer à partir du titre.",
+    "Starts At": "Début",
+    "Ends At": "Fin",
+    "All Day": "Toute la journée",
+    Summary: "Résumé",
+    Resort: "Station",
+    "The amenity's address under /amenities. Leave empty to make one from the title.":
+        "L'adresse du service sous /amenities. Laissez vide pour la créer à partir du titre.",
+    "Shown in directories. Leave empty to use the description from MtnManager.":
+        "Affiché dans les annuaires. Laissez vide pour utiliser la description de MtnManager.",
+    "Leave empty to use the photo from MtnManager.":
+        "Laissez vide pour utiliser la photo de MtnManager.",
+    "Show Hours": "Afficher les horaires",
+    "More content": "Plus de contenu",
+    Program: "Programme",
+    Programs: "Programmes",
+    "The program's address under /programs. Leave empty to make one from the title.":
+        "L'adresse du programme sous /programs. Laissez vide pour la créer à partir du titre.",
+    "Minimum age": "Âge minimum",
+    "Maximum age": "Âge maximum",
+    Levels: "Niveaux",
+    "Leave empty to show no levels.":
+        "Laissez vide pour n'afficher aucun niveau.",
+    "Leave empty if it runs all year. Programs lists can show one season's.":
+        "Laissez vide s'il est proposé toute l'année. Les listes de programmes peuvent n'afficher qu'une saison.",
+    Sports: "Sports",
+    "Leave empty if it isn't for one sport.":
+        "Laissez vide s'il n'est pas propre à un sport.",
+    Ski: "Ski",
+    Snowboard: "Snowboard",
+    "Cross-country": "Ski de fond",
+    "Mountain bike": "VTT",
+    "How long it lasts, e.g. 2 hours or 3 days.":
+        "Sa durée, p. ex. 2 heures ou 3 jours.",
+    Schedule: "Dates et horaires",
+    "When it runs, e.g. Saturdays, Jan 10 – Feb 14, 9am–3pm.":
+        "Quand il a lieu, p. ex. le samedi, du 10 janv. au 14 févr., 9 h – 15 h.",
+    "First time": "Grand débutant",
+    Beginner: "Débutant",
+    Intermediate: "Intermédiaire",
+    Advanced: "Confirmé",
+    Expert: "Expert",
+    Duration: "Durée",
+    "Shown in program lists.": "Affiché dans les listes de programmes.",
+    Prices: "Tarifs",
+    Optional: "Facultatif",
+    Price: "Tarif",
+    "Leave empty for a single price.": "Laissez vide pour un tarif unique.",
+    Amount: "Montant",
+    "Prices Vary": "Tarifs variables",
+    'Prices change by date or demand: shows "From" before each price.':
+        "Les tarifs changent selon la date ou la demande : affiche « À partir de » devant chaque tarif.",
+    "Price Note": "Note sur le tarif",
+    Per: "Par",
+    "Shown after each price, e.g. $55 per day.":
+        "Affiché après chaque prix, p. ex. 55 € par jour.",
+    Day: "Jour",
+    Hour: "Heure",
+    Person: "Personne",
+    Night: "Nuit",
+    Week: "Semaine",
+    "Book Link": "Lien de réservation",
+    "The label defaults to Book now.": "Le libellé par défaut est Réserver.",
+    Product: "Produit",
+    Badge: "Badge",
+    "Highlights the product, e.g. Best value or Ends Oct 15.":
+        "Met le produit en avant, par exemple Meilleur prix ou Jusqu'au 15 oct.",
+    Features: "Avantages",
+    Feature: "Avantage",
+    Job: "Offre d'emploi",
+    "The job's address under /jobs. Leave empty to make one from the title.":
+        "L'adresse de l'offre sous /jobs. Laissez vide pour la créer à partir du titre.",
+    Department: "Service",
+    "Lists group jobs by department.":
+        "Les listes regroupent les offres par service.",
+    "Employment Type": "Type de contrat",
+    "Full-time": "Temps plein",
+    "Part-time": "Temps partiel",
+    Seasonal: "Saisonnier",
+    Internship: "Stage",
+    Volunteer: "Bénévolat",
+    "Leave empty for the resort's address.":
+        "Laissez vide pour l'adresse de la station.",
+    Pay: "Rémunération",
+    "For example $18–$22 per hour. Some states require a range.":
+        "Par exemple 13–15 € de l'heure. Certaines juridictions exigent une fourchette.",
+    "Closes At": "Date de clôture",
+    "The last day to apply. Leave empty to keep it open.":
+        "Le dernier jour pour postuler. Laissez vide pour la garder ouverte.",
+    "Shown in job lists.": "Affiché dans les listes d'offres.",
+    "Apply link": "Lien pour postuler",
+    "Your application form, or mailto:jobs@yourresort.com.":
+        "Votre formulaire de candidature, ou mailto:jobs@votrestation.com.",
+    Images: "Images",
+    Files: "Fichiers",
+    Alt: "Texte alternatif",
+    Document: "Document",
+    Documents: "Documents",
+    "Leave empty to use the file's name.":
+        "Laissez vide pour utiliser le nom du fichier.",
+    Font: "Police",
+    Fonts: "Polices",
+    Folder: "Dossier",
+    Folders: "Dossiers",
+    User: "Utilisateur",
+    Users: "Utilisateurs",
+    Role: "Rôle",
+    View: "Lecture",
+    Edit: "Modification",
+    Manage: "Gestion",
+    "View: sees everything, drafts too, and changes nothing. Edit: also writes and publishes pages and content. Manage: also changes site settings, the header and footer, fonts, redirects and users.":
+        "Lecture : voit tout, brouillons compris, sans rien modifier. Modification : rédige et publie aussi les pages et les contenus. Gestion : modifie aussi les paramètres du site, l'en-tête et le pied de page, les polices, les redirections et les utilisateurs.",
+    "Single sign-on ID": "Identifiant d'authentification unique",
+    "Set when this user signs in with single sign-on. Their email, name, password and role come from there and can't be changed here.":
+        "Défini quand cet utilisateur se connecte par authentification unique. Son adresse e-mail, son nom, son mot de passe et son rôle viennent de là et ne peuvent pas être modifiés ici.",
+    Site: "Site",
+    Redirect: "Redirection",
+    Redirects: "Redirections",
+    "The old address, e.g. /about-us or a full URL from your old site. Query strings are ignored.":
+        "L'ancienne adresse, par exemple /a-propos ou une URL complète de votre ancien site. Les paramètres de requête sont ignorés.",
+    Type: "Type",
+    "Permanent (301) for pages that moved for good, so search engines update their links.":
+        "Permanente (301) pour les pages déplacées définitivement, afin que les moteurs de recherche mettent à jour leurs liens.",
+    "301 - Permanent": "301 - Permanente",
+    "302 - Temporary": "302 - Temporaire",
+    "Site settings": "Paramètres du site",
+    "Site Name": "Nom du site",
+    "Other languages": "Autres langues",
+    "Publish the site in these too, besides English. Their pages are at /fr, /de and so on; text that isn't translated shows in English.":
+        "Publiez aussi le site dans ces langues, en plus de l'anglais. Leurs pages sont sous /fr, /de, etc. ; le texte non traduit s'affiche en anglais.",
+    Timezone: "Fuseau horaire",
+    "Event dates and times are shown in this zone. Set from MtnManager when the site is created.":
+        "Les dates et heures des événements sont affichées dans ce fuseau. Défini depuis MtnManager à la création du site.",
+    Currency: "Devise",
+    "Let visitors switch between metric and imperial":
+        "Permettre aux visiteurs de passer du métrique à l'impérial",
+    Contact: "Contact",
+    "Shown in the footer and the Map and directions block, and used for directions.":
+        "Affiché dans le pied de page et le bloc Carte et itinéraire, et utilisé pour l'itinéraire.",
+    "Street address": "Adresse",
+    "City or town": "Ville",
+    "State or province": "État, province ou région",
+    "For example MT or BC.": "Par exemple MT ou BC.",
+    "ZIP or postal code": "Code postal",
+    Country: "Pays",
+    "Two letters, e.g. US or CA. Not shown on the site.":
+        "Deux lettres, par exemple FR ou CH. Non affiché sur le site.",
+    "Emergency phone": "Téléphone d'urgence",
+    "Ski patrol or the number to call for an emergency on the mountain.":
+        "Le secours sur pistes ou le numéro à appeler en cas d'urgence sur la montagne.",
+    "Social media": "Réseaux sociaux",
+    Account: "Compte",
+    Accounts: "Comptes",
+    Platform: "Plateforme",
+    "Mobile app": "Application mobile",
+    "App Store link": "Lien App Store",
+    "Google Play link": "Lien Google Play",
+    Seasons: "Saisons",
+    'Each season can have its own home page. Header navigation items set to "Winter only" or "Summer only" appear in that season.':
+        "Chaque saison peut avoir sa propre page d'accueil. Les éléments de navigation de l'en-tête réglés sur « Hiver seulement » ou « Été seulement » apparaissent pendant cette saison.",
+    "While the resort is closed between seasons, the site shows the season that just ended for 14 days, then the next one.":
+        "Quand la station est fermée entre deux saisons, le site affiche la saison qui vient de se terminer pendant 14 jours, puis la suivante.",
+    "Follow the resort's current season":
+        "Suivre la saison en cours de la station",
+    Winter: "Hiver",
+    Summer: "Été",
+    "Winter home page": "Page d'accueil d'hiver",
+    "Summer home page": "Page d'accueil d'été",
+    "Leave empty to show the winter home page all year.":
+        "Laissez vide pour afficher la page d'accueil d'hiver toute l'année.",
+    "Show a season switcher in the footer":
+        "Afficher un sélecteur de saison dans le pied de page",
+    "Lets visitors switch to the other season's header navigation, e.g. to plan a summer trip in winter.":
+        "Permet aux visiteurs de passer à la navigation de l'autre saison, par exemple pour préparer un séjour d'été en hiver.",
+    "Logos and icons": "Logos et icônes",
+    Favicon: "Favicon",
+    "The icon in browser tabs and bookmarks. A square PNG, SVG or ICO, at least 48 × 48 pixels.":
+        "L'icône des onglets et des favoris du navigateur. Un PNG, SVG ou ICO carré, d'au moins 48 × 48 pixels.",
+    "Home screen icon": "Icône d'écran d'accueil",
+    "A square PNG, 180 × 180 pixels, without transparency. Without one, the favicon is used, if it's a PNG.":
+        "Un PNG carré de 180 × 180 pixels, sans transparence. Sans elle, le favicon est utilisé, s'il s'agit d'un PNG.",
+    "Sharing image": "Image de partage",
+    "Shown when a page without its own image is shared on social media or in a message. 1200 × 630 pixels works best.":
+        "Affichée quand une page sans image propre est partagée sur les réseaux sociaux ou dans un message. Idéalement 1200 × 630 pixels.",
+    Theme: "Thème",
+    Primary: "Principale",
+    "Buttons, links, headings, and sections.":
+        "Boutons, liens, titres et sections.",
+    "The header and its menus, the hero, and page headers.":
+        "L'en-tête et ses menus, la bannière d'accueil et les en-têtes de page.",
+    "Stands out against the primary: the header button, the alert banner, the conditions card, badges and footer headings.":
+        "Ressort sur la couleur principale : le bouton de l'en-tête, le bandeau d'alerte, la carte des conditions, les badges et les titres du pied de page.",
+    "Dark sections": "Sections foncées",
+    "The footer and the status bar. White text goes on it.":
+        "Le pied de page et la barre d'état. Le texte y est blanc.",
+    "Background behind every page.": "L'arrière-plan derrière chaque page.",
+    "Body text on the background.": "Le texte sur l'arrière-plan.",
+    "Color variety": "Variété des couleurs",
+    "Four-color palette": "Palette de quatre couleurs",
+    "Accent color only": "Couleur d'accent seule",
+    "How colored blocks and figures across the site are drawn, such as quick links, stats and the snow report. Four-color palette cycles through the colors below; Accent color only uses the accent for all of them.":
+        "La façon dont les blocs et les chiffres colorés du site sont dessinés, comme les liens rapides, les chiffres clés et le bulletin d'enneigement. Palette de quatre couleurs alterne les couleurs ci-dessous ; Couleur d'accent seule utilise l'accent pour tous.",
+    Palette: "Palette",
+    "Palette 1": "Palette 1",
+    "Palette 2": "Palette 2",
+    "Palette 3": "Palette 3",
+    "Palette 4": "Palette 4",
+    "Dark mode": "Mode sombre",
+    "Light only": "Clair uniquement",
+    "Follow the visitor's device": "Suivre l'appareil du visiteur",
+    "For visitors whose device is set to dark. The header, hero and Brand color sections keep your brand colors.":
+        "Pour les visiteurs dont l'appareil est en mode sombre. L'en-tête, le hero et les sections en couleur de marque gardent vos couleurs.",
+    "Dark mode colors": "Couleurs du mode sombre",
+    "Background behind every page, in dark mode.":
+        "L'arrière-plan derrière chaque page, en mode sombre.",
+    "Body text on the dark background.": "Le texte sur l'arrière-plan sombre.",
+    "Dark mode variant of your primary color.":
+        "La variante de votre couleur principale pour le mode sombre.",
+    Headings: "Titres",
+    "Barlow Condensed (default)": "Barlow Condensed (par défaut)",
+    "Your own font": "Votre propre police",
+    "Body text": "Texte",
+    "Inter (default)": "Inter (par défaut)",
+    "Heading font file": "Fichier de la police des titres",
+    "One file, in the weight headings should be.":
+        "Un seul fichier, dans la graisse voulue pour les titres.",
+    "Headings in all caps": "Titres en majuscules",
+    "Body font file": "Fichier de la police du texte",
+    "The regular weight. A variable font covers every weight on its own.":
+        "La graisse normale. Une police variable couvre toutes les graisses à elle seule.",
+    "Bold font file": "Fichier de la police grasse",
+    "Without it, the regular file is used for bold text too.":
+        "Sans lui, le fichier normal sert aussi pour le gras.",
+    "Custom CSS": "CSS personnalisé",
+    "Added to every page after the theme, for what the settings above don't cover. Select elements by their data-block, data-metric and data-tone attributes, and change the --mtn-* custom properties. Avoid class names: they can change when MtnCMS is updated.":
+        "Ajouté à chaque page après le thème, pour ce que les réglages ci-dessus ne couvrent pas. Sélectionnez les éléments par leurs attributs data-block, data-metric et data-tone, et modifiez les propriétés personnalisées --mtn-*. Évitez les noms de classes : ils peuvent changer lors d'une mise à jour de MtnCMS.",
+    "Analytics and verification": "Statistiques et vérification",
+    "Enter the ID, like G-ABC123XYZ or GTM-ABC1234. For Search Console and Bing, paste the code or the whole <meta> tag they give you.":
+        "Saisissez l'identifiant, comme G-ABC123XYZ ou GTM-ABC1234. Pour Search Console et Bing, collez le code ou la balise <meta> entière qu'ils vous donnent.",
+    "Google Analytics measurement ID": "ID de mesure Google Analytics",
+    "Google Tag Manager container ID": "ID de conteneur Google Tag Manager",
+    "Google Search Console verification": "Vérification Google Search Console",
+    "Bing Webmaster Tools verification": "Vérification Bing Webmaster Tools",
+    "Hide Attribution": "Masquer la mention",
+    Header: "En-tête",
+    "Nav Items": "Éléments de navigation",
+    Item: "Élément",
+    "Show in": "Afficher en",
+    Always: "Toujours",
+    "Winter only": "Hiver seulement",
+    "Summer only": "Été seulement",
+    Menu: "Menu",
+    "Menu items": "Éléments du menu",
+    "Menu item": "Élément du menu",
+    "Header button": "Bouton de l'en-tête",
+    "Alert banner": "Bandeau d'alerte",
+    "A message across the top of every page, such as a road closure or a pass deadline. Leave the message empty to hide it.":
+        "Un message en haut de chaque page, comme une route fermée ou une date limite pour les forfaits. Laissez le message vide pour le masquer.",
+    Message: "Message",
+    Style: "Style",
+    Alert: "Alerte",
+    "Status bar": "Barre d'état",
+    "Show status bar": "Afficher la barre d'état",
+    "Today's hours and featured link (e.g. mountain report) shown above the nav bar, on every page.":
+        "Les horaires du jour et un lien mis en avant (par exemple le bulletin de la montagne) au-dessus de la barre de navigation, sur chaque page.",
+    "Hours link": "Lien des horaires",
+    Footer: "Pied de page",
+    "Shown above the footer on every page.":
+        "Affiché au-dessus du pied de page sur chaque page.",
+    Menus: "Menus",
+    "Show copyright": "Afficher le copyright",
+    Copyright: "Copyright",
+    "Shown after © and the year. Leave empty for your site's name and All rights reserved.":
+        "Affiché après © et l'année. Laissez vide pour le nom de votre site et Tous droits réservés.",
+    "Copyright links": "Liens du copyright",
+    'Show "Powered by MtnCMS" badge':
+        "Afficher le badge « Propulsé par MtnCMS »",
+    "Data moves": "Migrations de données",
+    Applied: "Appliquées",
+    "Event dates and times are shown in this zone.":
+        "Les dates et heures des événements sont affichées dans ce fuseau.",
+    "Conditions report, Hours, Powder alerts sign-up, Mountain highlights, Parking status, Amenities directory and Hotel booking need live resort data from MtnManager. This site isn't connected to MtnManager, so they aren't offered.":
+        "Bulletin des conditions, Horaires, Inscription aux alertes neige, Temps forts de la montagne, État des parkings, Annuaire des services et Réservation d'hébergement ont besoin des données en direct de la station, depuis MtnManager. Ce site n'est pas connecté à MtnManager : ils ne sont donc pas proposés.",
+
+    "Hotel booking": "Réservation d'hébergement",
+    "Hotel bookings": "Réservations d'hébergement",
+    "Leave empty for Book your stay.":
+        "Laissez vide pour « Réservez votre séjour ».",
+    "The hotel to book. Its booking engine is set on the amenity, under Hotel booking.":
+        "L'hôtel à réserver. Son moteur de réservation se règle dans le service, sous Réservation d'hébergement.",
+    "For a place to stay: a booking form on its page. Leave the booking page empty for no form.":
+        "Pour un hébergement : un formulaire de réservation sur sa page. Laissez la page de réservation vide pour ne pas afficher de formulaire.",
+    "Booking engine": "Moteur de réservation",
+    "Another booking engine": "Un autre moteur de réservation",
+    "Booking page": "Page de réservation",
+    "The booking page's address, e.g. https://hotels.cloudbeds.com/reservation/AbC123. For another engine, a link with Google Hotel Ads' variables where the stay goes: (CHECKINYEAR), (CHECKINMONTH), (CHECKINDAY), (LENGTH) or the check-out date's, and (NUM-ADULTS) with (NUM-CHILDREN), or (NUM-GUESTS). Your engine's Google hotel links use the same ones.":
+        "L'adresse de la page de réservation, p. ex. https://hotels.cloudbeds.com/reservation/AbC123. Pour un autre moteur, un lien avec les variables de Google Hotel Ads à la place du séjour : (CHECKINYEAR), (CHECKINMONTH), (CHECKINDAY), (LENGTH) ou celles de la date de départ, et (NUM-ADULTS) avec (NUM-CHILDREN), ou (NUM-GUESTS). Les liens Google Hôtels de votre moteur utilisent les mêmes.",
+    Buttons: "Boutons",
+    "The second is the quieter one.": "Le second est le plus discret.",
+    // Validation messages
+    "Use lowercase letters, numbers and dashes, e.g. trail-map.":
+        "Utilisez des lettres minuscules, des chiffres et des tirets, par exemple plan-des-pistes.",
+    "This address is already taken. Choose another.":
+        "Cette adresse est déjà prise. Choisissez-en une autre.",
+    "Another user already has this email address.":
+        "Un autre utilisateur a déjà cette adresse e-mail.",
+    '"home" is the home page\'s address. Give this page another one.':
+        "« home » est l'adresse de la page d'accueil. Donnez une autre adresse à cette page.",
+    "Choose the page to link to.":
+        "Choisissez la page vers laquelle créer le lien.",
+    "An image or card in the text is no longer there. Remove it, or choose it again.":
+        "Une image ou une fiche du texte n'existe plus. Retirez-la ou choisissez-la de nouveau.",
+    "Enter a URL.": "Saisissez une URL.",
+    "Choose up to {count}.": "Choisissez-en {count} au maximum.",
+    "Enter the link's text.": "Saisissez le texte du lien.",
+    "Use a full https:// URL, a path like /conditions, or a mailto: or tel: link.":
+        "Utilisez une URL https:// complète, un chemin comme /conditions, ou un lien mailto: ou tel:.",
+    "Use a full https:// URL or a mailto: address.":
+        "Utilisez une URL https:// complète ou une adresse mailto:.",
+    "Use the form's full https:// URL.":
+        "Utilisez l'URL https:// complète du formulaire.",
+    "Use the page's full https:// URL.":
+        "Utilisez l'URL https:// complète de la page.",
+    "Paste a link to a YouTube or Vimeo video.":
+        "Collez un lien vers une vidéo YouTube ou Vimeo.",
+    "Paste a link to the place on Google Maps.":
+        "Collez un lien vers le lieu sur Google Maps.",
+    "CSS can't contain <. Write it as \\3c inside a string.":
+        "Le CSS ne peut pas contenir <. Écrivez-le \\3c dans une chaîne.",
+    "Keep it under 50,000 characters.": "Restez sous 50 000 caractères.",
+    "Couldn't find the place this link is for. Open it in Google Maps and copy the link from the address bar.":
+        "Impossible de trouver le lieu de ce lien. Ouvrez-le dans Google Maps et copiez le lien de la barre d'adresse.",
+    "Use the full address, starting with https://":
+        "Utilisez l'adresse complète, commençant par https://",
+    "Use the link to the app's page in the App Store, starting with https://apps.apple.com/":
+        "Utilisez le lien vers la page de l'application dans l'App Store, commençant par https://apps.apple.com/",
+    "Use the link to the app's page on Google Play, starting with https://play.google.com/store/apps/details?id=":
+        "Utilisez le lien vers la page de l'application sur Google Play, commençant par https://play.google.com/store/apps/details?id=",
+    "Add at least one menu item.": "Ajoutez au moins un élément de menu.",
+    "Choose a trail map.": "Choisissez un plan des pistes.",
+    "Upload the trail map.": "Importez le plan des pistes.",
+    "Choose the winter home page.": "Choisissez la page d'accueil d'hiver.",
+    "Enter the image's full address, starting with https://.":
+        "Saisissez l'adresse complète de l'image, commençant par https://.",
+    "Give the camera a name.": "Donnez un nom à la caméra.",
+    "The home page always shows the home page; redirect from another address.":
+        "La page d'accueil affiche toujours la page d'accueil ; redirigez depuis une autre adresse.",
+    "Upload a font file, or choose one of the bundled fonts.":
+        "Importez un fichier de police, ou choisissez une des polices fournies.",
+    "Use a darker color: white text goes on it.":
+        "Utilisez une couleur plus foncée : le texte y est blanc.",
+    "Use a hex color like #1d4ed8.":
+        "Utilisez une couleur hexadécimale comme #1d4ed8.",
+    "Use a PNG, SVG or ICO file.": "Utilisez un fichier PNG, SVG ou ICO.",
+    "Use an icon at least 48 × 48 pixels.":
+        "Utilisez une icône d'au moins 48 × 48 pixels.",
+    "Use a PNG file: iOS takes no other kind.":
+        "Utilisez un fichier PNG : iOS n'accepte aucun autre format.",
+    "Use an icon at least 180 × 180 pixels.":
+        "Utilisez une icône d'au moins 180 × 180 pixels.",
+    "Use a file under 256 KB: it's an icon.":
+        "Utilisez un fichier de moins de 256 Ko : c'est une icône.",
+    "Use a square icon.": "Utilisez une icône carrée.",
+    "Use a two-letter country code, e.g. US or CA.":
+        "Utilisez un code pays à deux lettres, par exemple FR ou CH.",
+    "Use an IANA time zone, e.g. America/Denver.":
+        "Utilisez un fuseau horaire IANA, par exemple Europe/Paris.",
+    "Enter a Google Analytics 4 measurement ID, like G-ABC123XYZ.":
+        "Saisissez un ID de mesure Google Analytics 4, comme G-ABC123XYZ.",
+    "Enter a Google Tag Manager container ID, like GTM-ABC1234.":
+        "Saisissez un ID de conteneur Google Tag Manager, comme GTM-ABC1234.",
+    "Enter the content of Google's verification tag.":
+        "Saisissez le contenu de la balise de vérification de Google.",
+    "Enter the content of Bing's verification tag.":
+        "Saisissez le contenu de la balise de vérification de Bing.",
+    "Use the booking page's full https:// address.":
+        "Utilisez l'adresse complète de la page de réservation, en https://.",
+    "The link has a variable MtnCMS doesn't know. Use the ones listed under the field.":
+        "Le lien contient une variable que MtnCMS ne connaît pas. Utilisez celles indiquées sous le champ.",
+    "Add the check-in date: (CHECKINYEAR), (CHECKINMONTH) and (CHECKINDAY).":
+        "Ajoutez la date d'arrivée : (CHECKINYEAR), (CHECKINMONTH) et (CHECKINDAY).",
+    "Add the length of the stay, (LENGTH), or the check-out date.":
+        "Ajoutez la durée du séjour, (LENGTH), ou la date de départ.",
+
+    // The admin components and the endpoints they call
+    "Pick a color": "Choisir une couleur",
+    "Pick a color: {name}": "Choisir une couleur : {name}",
+    Reset: "Réinitialiser",
+    Default: "Par défaut",
+    "Same as {name}": "Comme {name}",
+    "Back to the default, {color}": "Revenir à la couleur par défaut, {color}",
+    "Back to {name}, {color}": "Revenir à {name}, {color}",
+    "Text on this color": "Le texte sur cette couleur",
+    "Headings and links on the background":
+        "Les titres et les liens sur l'arrière-plan",
+    "Body text on the background": "Le texte sur l'arrière-plan",
+    "{use}: {ratio}:1. Aim for at least {aim}:1, with a slightly darker shade.":
+        "{use} : {ratio}:1. Visez au moins {aim}:1, avec une nuance un peu plus foncée.",
+    "{use}: {ratio}:1. Aim for at least {aim}:1, with a slightly lighter shade.":
+        "{use} : {ratio}:1. Visez au moins {aim}:1, avec une nuance un peu plus claire.",
+    "{use}: {ratio}:1. Aim for at least {aim}:1.":
+        "{use} : {ratio}:1. Visez au moins {aim}:1.",
+    "Loading…": "Chargement…",
+    "Choose one": "Choisir",
+    "Missing: {value}": "Introuvable : {value}",
+    "Choose an amenity or type a location":
+        "Choisir un service ou saisir un lieu",
+    'Use "{text}"': "Utiliser « {text} »",
+    "Couldn't load the list: {message}":
+        "Impossible de charger la liste : {message}",
+    "This one no longer exists in the resort's data, so it won't show on the site. Pick another one.":
+        "Cet élément n'existe plus dans les données de la station, il ne s'affichera donc pas sur le site. Choisissez-en un autre.",
+    "Couldn't reach {source}": "Impossible de joindre {source}",
+    "Sync from {source}": "Synchroniser depuis {source}",
+    "Syncing…": "Synchronisation…",
+    "Couldn't sync amenities: {message}":
+        "Impossible de synchroniser les services : {message}",
+    "Amenities are up to date with {source}.":
+        "Les services sont à jour avec {source}.",
+    "Added as drafts: {names}. Publish them when they're ready.":
+        "Ajoutés en brouillon : {names}. Publiez-les quand ils sont prêts.",
+    "Renamed in {source}: {names}. Their titles here weren't changed.":
+        "Renommés dans {source} : {names}. Leurs titres ici n'ont pas changé.",
+    "No longer in {source}, so hidden from directories: {names}.":
+        "Plus dans {source}, donc masqués des annuaires : {names}.",
+    "Theme preview": "Aperçu du thème",
+    "Theme preview in dark mode": "Aperçu du thème en mode sombre",
+    "Header button · Accent": "Bouton de l'en-tête · Accent",
+    "Headings · Primary": "Titres · Principale",
+    "Body text · Text, on the Background, with":
+        "Texte · Texte, sur l'Arrière-plan, avec",
+    "a link": "un lien",
+    "Button · Primary": "Bouton · Principale",
+    "Highlight · Accent": "Mise en avant · Accent",
+    "Footer and dark sections": "Pied de page et sections foncées",
+    "Footer headings · Accent": "Titres du pied de page · Accent",
+    "The site needs someone with the Manage role. Give it to someone else first.":
+        "Le site a besoin de quelqu'un avec le rôle Gestion. Donnez-le d'abord à quelqu'un d'autre.",
+    or: "ou",
+    "Sign in with {name}": "Se connecter avec {name}",
+    "Your {name} account doesn't have access to this site. Ask a manager there to give you a role with website access.":
+        "Votre compte {name} n'a pas accès à ce site. Demandez à un responsable de vous donner un rôle avec l'accès au site web.",
+    "Couldn't sign in with {name}. Try again.":
+        "Impossible de se connecter avec {name}. Réessayez.",
+    "This account signs in with {name}.": "Ce compte se connecte avec {name}.",
+    "This user signs in with {name}. Manage their email, name, password and role there.":
+        "Cet utilisateur se connecte avec {name}. Gérez-y son adresse e-mail, son nom, son mot de passe et son rôle.",
+    "Open {name}": "Ouvrir {name}",
+    "Connect this site to {name} so it shows changes to the conditions report as soon as they're made, and your team can sign in with their {name} accounts. Then set the client ID and secret it gives you in the site's configuration.":
+        "Connectez ce site à {name} pour qu'il affiche les changements du bulletin des conditions dès qu'ils sont faits, et que votre équipe puisse se connecter avec ses comptes {name}. Saisissez ensuite l'identifiant client et le secret qu'il vous donne dans la configuration du site.",
+    "Connect to {name}": "Connecter à {name}",
+    Dismiss: "Ignorer",
+    "This site can't send email, so it can't reset passwords. Ask someone with the Manage role to set a new password for you.":
+        "Ce site ne peut pas envoyer d'e-mails, il ne peut donc pas réinitialiser les mots de passe. Demandez à quelqu'un avec le rôle Gestion de vous définir un nouveau mot de passe.",
+    "This is a demo, so changes aren't saved.":
+        "Ceci est une démo : les modifications ne sont pas enregistrées.",
+    "Redirect the old address": "Rediriger l'ancienne adresse",
+    "Visitors to {address} go to the new address once you publish.":
+        "Les visiteurs de {address} iront à la nouvelle adresse une fois la page publiée.",
+    "Uses the title": "Utilise le titre",
+    "Uses the excerpt": "Utilise l'extrait",
+    "Uses the summary": "Utilise le résumé",
+    "Uses the image": "Utilise l'image",
+    "Uses the site's sharing image": "Utilise l'image de partage du site",
+};

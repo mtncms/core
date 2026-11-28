@@ -1,0 +1,417 @@
+import type { Messages } from "./translator.ts";
+
+/**
+ * MtnCMS's wording in Spanish. Keys shared with MtnManager's hosted pages
+ * read as they do there; the rest use the words Spanish-speaking resorts
+ * use, addressing guests as "tú" as the hosted pages do. Comments
+ * are the English source's.
+ */
+export const es: Messages = {
+    // When live data was last updated
+    "updated.time": "Actualizado a las {time}",
+    "updated.label": "Actualizado el {date} a las {time}",
+
+    // Something that didn't load
+    "unavailable.snowReport":
+        "El parte de nieve no está disponible en este momento.",
+    "unavailable.weather": "El tiempo no está disponible en este momento.",
+    "unavailable.lifts":
+        "El estado de los remontes no está disponible en este momento.",
+    "unavailable.runs":
+        "El estado de las pistas no está disponible en este momento.",
+    "unavailable.trails":
+        "El estado de los senderos no está disponible en este momento.",
+    "unavailable.terrainParks":
+        "El estado de los snowparks no está disponible en este momento.",
+    "unavailable.hours": "El horario no está disponible en este momento.",
+    "unavailable.calendar": "El calendario no está disponible en este momento.",
+    "unavailable.parking":
+        "El estado de los aparcamientos no está disponible en este momento.",
+    "unavailable.webcams": "Las webcams no están disponibles en este momento.",
+    "unavailable.powderAlerts":
+        "Las alertas de nieve no están disponibles en este momento.",
+
+    // Today's hours
+    "hours.open": "Abierto {hours}",
+    "hours.openingDay": "Apertura de temporada {date}",
+    "hours.summerOpening": "Apertura de verano {date}",
+    "hours.today": "Hoy: {hours}",
+    "status.label": "Estado",
+    "status.closedToday": "Cerrado hoy",
+    "status.notesReadMore": "Leer más",
+    "status.notesReadLess": "Leer menos",
+
+    // Conditions strip and card
+    "conditions.today": "Hoy",
+    "conditions.todaysConditions": "Condiciones de hoy",
+    "conditions.temperature": "Temperatura",
+
+    // Closures. The short ones label a day on the calendar.
+    "closure.default": "Cerrado",
+    "closure.extremeCold": "Cerrado por frío extremo",
+    "closure.highWinds": "Cerrado por viento fuerte",
+    "closure.snowConditions": "Cerrado por condiciones de la nieve",
+    "closure.mechanicalIssues": "Cerrado por avería mecánica",
+    "closure.short.extremeCold": "Frío extremo",
+    "closure.short.highWinds": "Viento fuerte",
+    "closure.short.snowConditions": "Condiciones de la nieve",
+    "closure.short.mechanicalIssues": "Avería mecánica",
+
+    // Surface conditions (codes mirror the data source's)
+    "surface.BS": "Calvas",
+    "surface.CO": "Nieve primavera",
+    "surface.FG": "Granulada helada",
+    "surface.HP": "Nieve dura",
+    "surface.IP": "Placas de hielo",
+    "surface.IS": "Superficie helada",
+    "surface.LG": "Granulada suelta",
+    "surface.MG": "Pisada",
+    "surface.P": "Polvo",
+    "surface.PP": "Polvo compactado",
+    "surface.SC": "Condiciones primaverales",
+    "surface.TC": "Capa fina",
+    "surface.V": "Variable",
+    "surface.WG": "Granulada húmeda",
+    "surface.WP": "Polvo húmedo",
+
+    // Gauges, and the same counts in the conditions strip
+    "gauge.lifts": "Remontes",
+    "gauge.runs": "Pistas",
+    "gauge.groomed": "Pisadas",
+    "gauge.trails": "Senderos",
+    "gauge.parks": "Snowparks",
+    "gauge.groomedCount": "Pisadas: {count}",
+    "gauge.liftsOpen": "Remontes: {open} abiertos de {total}",
+    "gauge.runsOpen": "Pistas: {open} abiertas de {total}",
+    "gauge.parksOpen": "Snowparks: {open} abiertos de {total}",
+    "gauge.trailsOpen": "Senderos: {open} abiertos de {total}",
+
+    // Snow
+    "snow.heading": "Nieve",
+    "snow.unitImperial": "pulg",
+    "snow.unitMetric": "cm",
+    "snow.overnight": "Noche",
+    "snow.last24h": "24 horas",
+    "snow.last48h": "48 horas",
+    "snow.last7d": "7 días",
+    "snow.season": "Temporada",
+    "snow.base": "Base",
+    "snow.surface": "Estado de la nieve",
+
+    // Weather
+    "weather.heading": "Tiempo",
+    "weather.feelsLike": "Sensación",
+    "weather.wind": "Viento",
+    "weather.today": "Hoy",
+    "weather.areas": "En pistas",
+    "weather.nextHours": "Próximas horas",
+    "weather.forecast": "Previsión",
+    "weather.precipitationChance": "Probabilidad de precipitación",
+    "weather.expectedSnowfall": "Nieve nueva prevista",
+    "weather.low": "Mín",
+    "weather.high": "Máx",
+
+    // News
+    "news.heading": "Avisos",
+
+    // Units
+    "units.label": "Unidades",
+    "units.metric": "Métrico: °C y cm",
+    "units.imperial": "Imperial: °F y pulgadas",
+
+    // Lifts
+    "lifts.heading": "Remontes mecánicos",
+    "lift.status.open": "Abierto",
+    "lift.status.onHold": "En pausa",
+    "lift.status.closed": "Cerrado",
+    "lift.wait": "Tiempo de espera",
+    "lift.waitLabel": "Espera:",
+    "lift.waitMinutes": "{minutes} min",
+    "lift.type.gondola": "Telecabina",
+    "lift.type.gondolaCapacity": "Telecabina de {capacity} plazas",
+    "lift.type.tram": "Teleférico",
+    "lift.type.eightPack": "Telesilla de 8 plazas",
+    "lift.type.sixPack": "Telesilla de 6 plazas",
+    "lift.type.quad": "Telesilla cuádruple",
+    "lift.type.triple": "Telesilla triple",
+    "lift.type.double": "Telesilla doble",
+    "lift.type.highSpeed.eightPack": "Telesilla de 8 plazas desembragable",
+    "lift.type.highSpeed.sixPack": "Telesilla de 6 plazas desembragable",
+    "lift.type.highSpeed.quad": "Telesilla cuádruple desembragable",
+    "lift.type.highSpeed.triple": "Telesilla triple desembragable",
+    "lift.type.highSpeed.double": "Telesilla doble desembragable",
+    "lift.type.magicCarpet": "Cinta transportadora",
+    "lift.type.tBar": "Telesquí de ancla",
+    "lift.type.platter": "Telesquí de plato",
+    "lift.type.ropeTow": "Telesquí de cuerda",
+    "lift.type.funicular": "Funicular",
+    "lift.length": "Longitud",
+    "lift.vertical": "Desnivel",
+    "lift.hours": "Horario",
+    "lift.travelTime": "Duración del trayecto",
+
+    // Runs
+    "runs.heading": "Pistas",
+    "run.status.open": "Abierta",
+    "run.status.closed": "Cerrada",
+    "run.status.onHold": "En pausa",
+    "run.nightSkiing": "Esquí nocturno",
+    "run.snowmaking": "Nieve artificial",
+    "runs.filterLabel": "Mostrar pistas",
+    "runs.filterAll": "Todas",
+    "runs.filterGroomed": "Pisadas ({count})",
+    "runs.noneGroomed": "No hay pistas pisadas",
+    "runs.groomedBadge": "Pisada",
+
+    // Trail signs
+    "difficulty.beginner": "Principiante",
+    "difficulty.intermediate": "Intermedio",
+    "difficulty.advanced": "Avanzado",
+    "difficulty.expert": "Experto",
+    "trailSign.unknown": "Dificultad desconocida",
+    "trailSign.numbered": "{label}, n.º {number}",
+
+    // Summer trails
+    "summerTrails.heading": "Senderos",
+    "summerTrail.status.open": "Abierto",
+    "summerTrail.status.closed": "Cerrado",
+    "summerTrail.status.onHold": "En pausa",
+    // What a trail is for, in its sign's tooltip
+    "summerTrail.use.hiking": "Senderismo",
+    "summerTrail.use.mountainBiking": "BTT",
+    "summerTrail.use.eBiking": "Bicicleta eléctrica",
+    "summerTrail.use.gravelBiking": "Gravel",
+    "summerTrail.use.trailRunning": "Trail running",
+    "summerTrail.use.onLeashDogs": "Perros con correa",
+    "summerTrail.use.offLeashDogs": "Perros sin correa",
+    "summerTrail.use.horsebackRiding": "Equitación",
+
+    // Terrain parks
+    "terrainParks.heading": "Snowparks",
+    "terrainPark.status.open": "Abierto",
+    "terrainPark.status.closed": "Cerrado",
+    "terrainPark.status.onHold": "En pausa",
+    "terrainParkFeature.status.open": "Abierto",
+    "terrainParkFeature.status.closed": "Cerrado",
+    "terrainParkFeature.sizeTitle": "Tamaño: {size}",
+    "terrainPark.features": "Módulos",
+    "terrainPark.count.jump.one": "{count} salto",
+    "terrainPark.count.jump.other": "{count} saltos",
+    "terrainPark.count.box.one": "{count} box",
+    "terrainPark.count.box.other": "{count} boxes",
+    "terrainPark.count.rail.one": "{count} rail",
+    "terrainPark.count.rail.other": "{count} rails",
+    "terrainPark.count.other.one": "{count} otro",
+    "terrainPark.count.other.other": "{count} otros",
+
+    // Photos, opened large
+    "photos.larger": "{name}, ampliada",
+    "photos.photos": "Fotos",
+    "photos.previous": "Foto anterior",
+    "photos.position": "Foto {number} de {total}",
+    "photos.next": "Foto siguiente",
+    "photos.close": "Cerrar",
+
+    // A YouTube or Vimeo video
+    "video.play": "Reproducir el vídeo",
+    "video.playNamed": "Reproducir {name}",
+    "video.video": "Vídeo",
+
+    // Areas, for things listed by where they are on the mountain
+    "area.unnamed": "Zona sin nombre",
+    "area.otherLifts": "Otros",
+    "area.otherRuns": "Otras",
+    "area.otherTrails": "Otros",
+    "area.otherParks": "Otros",
+    "area.otherWebcams": "Otras",
+
+    // Hours page and calendar
+    "hoursPage.heading": "Horario",
+    "hoursPage.regularHeading": "Horario habitual",
+    "hoursPage.upcomingHeading": "Próximos horarios",
+    "hoursPage.upcoming": "Próximamente",
+    "hoursPage.noRegularHours": "Vuelve pronto para ver los próximos horarios.",
+    "hoursPage.amenities": "Restaurantes y servicios",
+    "hoursPage.from": "Desde el {date}",
+    "hoursPage.until": "Hasta el {date}",
+    "hoursPage.everyDay": "Todos los días",
+    "hoursPage.dayPair": "{first} y {last}",
+    "calendar.heading": "Calendario",
+    "calendar.prevMonth": "Mes anterior",
+    "calendar.nextMonth": "Mes siguiente",
+    "calendar.today": "Hoy",
+    "calendar.open": "Abierto",
+    "calendar.closed": "Cerrado",
+    "calendar.noHours": "Sin horario definido",
+    "calendar.events": "Eventos",
+
+    // Seasons
+    "season.winter": "Invierno",
+    "season.summer": "Verano",
+
+    // Parking
+    "parking.status.open": "Abierto",
+    "parking.status.full": "Completo",
+    "parking.status.closed": "Cerrado",
+    "parking.shuttle": "Lanzadera",
+    "parking.paid": "De pago",
+    "parking.reservationRequired": "Reserva obligatoria",
+    "parking.spaces.one": "{count} plaza",
+    "parking.spaces.other": "{count} plazas",
+    "parking.directions": "Cómo llegar",
+    "location.map": "Mapa",
+
+    // Webcams
+    "webcams.link": "Webcams",
+    "webcams.today": "Hoy",
+    "webcams.yesterday": "Ayer",
+    "webcams.pastMonths": "Meses anteriores",
+    "webcams.larger": "{name}, ampliada",
+    "webcams.imageUnavailable": "Imagen no disponible",
+    "webcams.cameras": "Webcams",
+    "webcams.previous": "Webcam anterior",
+    "webcams.position": "Webcam {number} de {total}",
+    "webcams.next": "Webcam siguiente",
+    "webcams.close": "Cerrar",
+    "webcams.elevation": "Altitud",
+    "webcams.unavailable": "Esta imagen no está disponible en este momento.",
+    "webcams.noEarlier": "No hay imágenes anteriores.",
+    "webcams.noneThisDay": "No hay imágenes de este día.",
+    "webcams.loading": "Cargando…",
+    "webcams.historyUnavailable":
+        "Las imágenes anteriores no están disponibles en este momento.",
+    "webcams.day": "Día",
+    "webcams.time": "Hora",
+    "webcams.latest": "Última",
+    "webcams.imageChoice": "Imagen que mostrar",
+    "webcams.lastDaylight": "Última con luz de día",
+    "webcams.lastDaylightAt": "Última con luz de día, {time}",
+    "webcams.daylight": "Luz de día",
+    "webcams.play": "Reproducir",
+    "webcams.pause": "Pausa",
+
+    // Trail maps
+    "title.trailMap": "Plano de pistas",
+    "trailMap.numbered": "Plano {number}",
+    "trailMap.tabs": "Planos de pistas",
+    "trailMap.download": "Descargar el plano",
+
+    // Powder alert sign-up. The consent sentence is the web half of the
+    // double opt-in (see MtnManager's hosted pages, which word it the same):
+    // `{privacy}` is a link, and STOP stays English, as carriers match it.
+    // YES is the reply MtnManager's confirmation text asks for.
+    "powderAlerts.thresholdLabel": "Avísame cuando nieve",
+    "powderAlerts.phoneLabel": "Número de móvil",
+    "powderAlerts.countryLabel": "Prefijo del país",
+    "powderAlerts.consent":
+        "Acepto recibir alertas de nieve automáticas y recurrentes de {resort} en este número y acepto la {privacy}. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar en cualquier momento.",
+    "powderAlerts.privacy": "Política de Privacidad",
+    "powderAlerts.submit": "Apuntarme",
+    "powderAlerts.submitting": "Enviando…",
+    "powderAlerts.doneTitle": "Ya casi está",
+    "powderAlerts.doneText":
+        "Revisa tu teléfono: hemos enviado un SMS al {number}. Responde SÍ para confirmar.",
+    "powderAlerts.summary":
+        "Alertas a partir de {amount} de nieve nueva en 24 horas",
+    "powderAlerts.again": "Dar de alta otro número",
+    "powderAlerts.errorPhone":
+        "Introduce un número de móvil válido, con el prefijo del país correcto.",
+    "powderAlerts.statusBlocked":
+        "No hemos podido dar de alta este número. Es posible que te dieras de baja anteriormente.",
+    "powderAlerts.errorUnavailable":
+        "Las alertas por mensaje de texto no están disponibles para esta estación en este momento.",
+    "powderAlerts.errorRateLimited":
+        "Demasiados intentos con este número. Inténtalo de nuevo más tarde.",
+    "powderAlerts.errorGeneric": "Algo ha salido mal. Inténtalo de nuevo.",
+
+    // Site header and footer
+    "nav.main": "Navegación principal",
+    "nav.menu": "Menú",
+    "nav.footer": "Pie de página",
+    "nav.more": "Más enlaces",
+    "alert.label": "Aviso",
+    "footer.rights": "Todos los derechos reservados.",
+    "footer.poweredBy": "Con la tecnología de",
+    "footer.emergency": "Emergencias / Servicio de pistas",
+    "footer.appStore": "Descargar en el App Store",
+    "footer.googlePlay": "Disponible en Google Play",
+    "footer.app": "Descarga nuestra app",
+    "footer.season": "Temporada",
+    "footer.language": "Idioma",
+
+    // News, events, amenities, programs, products and jobs
+    "news.none": "No hay novedades por ahora.",
+    "events.none": "No hay próximos eventos por ahora.",
+    "newsletter.email": "Correo electrónico",
+    "newsletter.subscribe": "Suscribirme",
+    "prices.from": "Desde {price}",
+    "prices.free": "Gratis",
+    "prices.unit.day": "{price} por día",
+    "prices.unit.hour": "{price} por hora",
+    "prices.unit.person": "{price} por persona",
+    "prices.unit.night": "{price} por noche",
+    "prices.unit.week": "{price} por semana",
+    "programs.details": "Más información",
+    "programs.book": "Reservar",
+    "booking.heading": "Reserva tu estancia",
+    "booking.checkIn": "Llegada",
+    "booking.nights": "Noches",
+    "booking.adults": "Adultos",
+    "booking.guests": "Huéspedes",
+    "booking.children": "Niños",
+    "booking.decrease": "Menos",
+    "booking.increase": "Más",
+    "booking.submit": "Ver disponibilidad",
+    "level.first_time": "Iniciación",
+    "level.beginner": "Principiante",
+    "level.intermediate": "Intermedio",
+    "level.advanced": "Avanzado",
+    "level.expert": "Experto",
+    "ages.range": "De {min} a {max} años",
+    "ages.exactly": "{age} años",
+    "ages.over": "A partir de {min} años",
+    "ages.under": "Hasta {max} años",
+    "sport.ski": "Esquí",
+    "sport.snowboard": "Snowboard",
+    "sport.nordic": "Esquí de fondo",
+    "sport.bike": "Bicicleta de montaña",
+    "jobs.none": "No hay ofertas de empleo por ahora. Vuelve pronto.",
+    "jobs.otherPositions": "Otros puestos",
+    "jobs.closed": "El plazo de solicitud para este puesto ha terminado.",
+    "jobs.apply": "Enviar candidatura",
+    "jobs.applyBy": "Plazo hasta el {date}",
+    "employment.full_time": "Jornada completa",
+    "employment.part_time": "Media jornada",
+    "employment.seasonal": "De temporada",
+    "employment.intern": "Prácticas",
+    "employment.volunteer": "Voluntariado",
+    "amenity.lodge": "Refugios",
+    "amenity.restaurant": "Restaurantes",
+    "amenity.coffee": "Cafeterías",
+    "amenity.bar": "Bares",
+    "amenity.hotel": "Hoteles",
+    "amenity.ski_school": "Escuela de esquí",
+    "amenity.rental_shop": "Alquiler de material",
+    "amenity.retail": "Tiendas",
+    "amenity.ticketing": "Taquillas",
+    "amenity.daycare": "Guardería",
+    "amenity.tubing": "Snowtubing",
+    "amenity.skating": "Patinaje",
+    "amenity.lockers": "Consignas",
+    "amenity.other": "Otros",
+    "amenity.status.open": "Abierto",
+    "amenity.status.closed": "Cerrado",
+    "amenity.status.onHold": "En pausa",
+
+    // The page for an address with nothing at it
+    "notFound.title": "404: página no encontrada",
+    "notFound.lead":
+        "No hemos encontrado esta página. Puede que se haya movido o que el enlace esté desactualizado.",
+    "notFound.home": "Volver al inicio",
+
+    // The bar above the site while an editor previews drafts
+    "preview.label": "Vista previa",
+    "preview.drafts": "Estás viendo una vista previa de los borradores.",
+    "preview.season": "Temporada de la vista previa",
+    "preview.exit": "Salir de la vista previa",
+};

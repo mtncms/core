@@ -1,0 +1,36 @@
+/* Payload's banner centers its icon on one line of text; this one holds a
+   paragraph and its actions, so the icon sits beside the first line. */
+.mtn-connect-source.banner {
+    align-items: flex-start;
+    gap: var(--spacer-2);
+    margin-bottom: var(--spacer-4);
+    padding: var(--spacer-3);
+}
+
+.mtn-connect-source.banner > svg {
+    flex-shrink: 0;
+    margin-top: 0.125em;
+}
+
+.mtn-connect-source .banner__content {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacer-2) var(--spacer-4);
+    min-width: 0;
+}
+
+.mtn-connect-source p {
+    flex: 1 1 28rem;
+    margin: 0;
+    font-weight: normal;
+}
+
+.mtn-connect-source__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacer-2);
+    margin-left: auto;
+}

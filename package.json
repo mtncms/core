@@ -1,0 +1,200 @@
+{
+    "name": "@mtncms/core",
+    "license": "PolyForm-Shield-1.0.0",
+    "version": "0.1.0",
+    "description": "MtnCMS: the website CMS built for ski resorts.",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/mtncms/core.git"
+    },
+    "homepage": "https://github.com/mtncms/core#readme",
+    "bugs": "https://github.com/mtncms/core/issues",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "import": "./src/index.ts",
+            "default": "./src/index.ts"
+        },
+        "./admin": {
+            "types": "./src/exports/admin.ts",
+            "import": "./src/exports/admin.ts",
+            "default": "./src/exports/admin.ts"
+        },
+        "./client": {
+            "types": "./src/exports/client.ts",
+            "import": "./src/exports/client.ts",
+            "default": "./src/exports/client.ts"
+        },
+        "./render": {
+            "types": "./src/exports/render.ts",
+            "import": "./src/exports/render.ts",
+            "default": "./src/exports/render.ts"
+        },
+        "./routing": {
+            "types": "./src/exports/routing.ts",
+            "import": "./src/exports/routing.ts",
+            "default": "./src/exports/routing.ts"
+        },
+        "./next": {
+            "types": "./src/exports/next.ts",
+            "import": "./src/exports/next.ts",
+            "default": "./src/exports/next.ts"
+        },
+        "./next-config": {
+            "types": "./src/nextConfig.ts",
+            "import": "./src/nextConfig.ts",
+            "default": "./src/nextConfig.ts"
+        },
+        "./migrations": {
+            "types": "./src/exports/migrations.ts",
+            "import": "./src/exports/migrations.ts",
+            "default": "./src/exports/migrations.ts"
+        },
+        "./showcase": {
+            "types": "./src/exports/showcase.ts",
+            "import": "./src/exports/showcase.ts",
+            "default": "./src/exports/showcase.ts"
+        },
+        "./styles.css": "./src/render/styles.css",
+        "./tokens.css": "./src/render/tokens.css",
+        "./fonts.css": "./src/render/fonts.css",
+        "./package.json": "./package.json"
+    },
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "bin": {
+        "mtncms": "./bin/mtncms.js"
+    },
+    "files": [
+        "bin",
+        "dist",
+        "CHANGELOG.md"
+    ],
+    "scripts": {
+        "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/render/*.css dist/render/ && cp src/admin/*.css dist/admin/ && cp src/components/*.css dist/components/",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "generate:phone-metadata": "node scripts/phoneMetadata.ts"
+    },
+    "dependencies": {
+        "@fontsource-variable/archivo": "^5.3.0",
+        "@fontsource-variable/dm-sans": "^5.3.0",
+        "@fontsource-variable/fraunces": "^5.3.0",
+        "@fontsource-variable/inter": "^5.3.0",
+        "@fontsource-variable/oswald": "^5.3.0",
+        "@fontsource-variable/source-sans-3": "^5.3.1",
+        "@fontsource-variable/source-serif-4": "^5.3.1",
+        "@fontsource/barlow-condensed": "^5.3.0",
+        "@fontsource/montserrat": "^5.3.0",
+        "@mtnmanager/sdk": "^1.9.4",
+        "@opentelemetry/api": "^1.9.1",
+        "jose": "6.2.17",
+        "libphonenumber-js": "^1.13.15",
+        "lucide": "^1.70.0",
+        "sanitize-html": "^2.18.1",
+        "undici": "^7.30.1"
+    },
+    "peerDependencies": {
+        "@payloadcms/live-preview-react": "^4.0.0-beta.12",
+        "@payloadcms/next": "^4.0.0-beta.12",
+        "@payloadcms/plugin-redirects": "^4.0.0-beta.12",
+        "@payloadcms/plugin-seo": "^4.0.0-beta.12",
+        "@payloadcms/richtext-lexical": "^4.0.0-beta.12",
+        "@payloadcms/storage-s3": "^4.0.0-beta.12",
+        "@payloadcms/storage-vercel-blob": "^4.0.0-beta.12",
+        "@payloadcms/transformer-sharp": "^4.0.0-beta.12",
+        "@payloadcms/ui": "^4.0.0-beta.12",
+        "next": "^16.4.5",
+        "payload": "^4.0.0-beta.12",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1"
+    },
+    "devDependencies": {
+        "@opentelemetry/context-async-hooks": "^2.12.1",
+        "@opentelemetry/sdk-trace-base": "^2.12.0",
+        "@payloadcms/db-postgres": "4.0.0-beta.12",
+        "@payloadcms/drizzle": "4.0.0-beta.12",
+        "@payloadcms/live-preview-react": "4.0.0-beta.12",
+        "@payloadcms/next": "4.0.0-beta.12",
+        "@payloadcms/plugin-redirects": "4.0.0-beta.12",
+        "@payloadcms/plugin-seo": "4.0.0-beta.12",
+        "@payloadcms/richtext-lexical": "4.0.0-beta.12",
+        "@payloadcms/storage-s3": "4.0.0-beta.12",
+        "@payloadcms/storage-vercel-blob": "4.0.0-beta.12",
+        "@payloadcms/transformer-sharp": "4.0.0-beta.12",
+        "@payloadcms/ui": "4.0.0-beta.12",
+        "@types/node": "26.6.6",
+        "@types/pg": "^8.23.1",
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "@types/sanitize-html": "^2.16.2",
+        "libphonenumber-metadata-generator": "^2.0.6",
+        "next": "16.4.6",
+        "payload": "4.0.0-beta.12",
+        "pg": "^8.23.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "typescript": "6.0.3",
+        "vitest": "5.1.0"
+    },
+    "publishConfig": {
+        "exports": {
+            ".": {
+                "types": "./dist/index.d.ts",
+                "import": "./dist/index.js",
+                "default": "./dist/index.js"
+            },
+            "./admin": {
+                "types": "./dist/exports/admin.d.ts",
+                "import": "./dist/exports/admin.js",
+                "default": "./dist/exports/admin.js"
+            },
+            "./client": {
+                "types": "./dist/exports/client.d.ts",
+                "import": "./dist/exports/client.js",
+                "default": "./dist/exports/client.js"
+            },
+            "./render": {
+                "types": "./dist/exports/render.d.ts",
+                "import": "./dist/exports/render.js",
+                "default": "./dist/exports/render.js"
+            },
+            "./routing": {
+                "types": "./dist/exports/routing.d.ts",
+                "import": "./dist/exports/routing.js",
+                "default": "./dist/exports/routing.js"
+            },
+            "./next": {
+                "types": "./dist/exports/next.d.ts",
+                "import": "./dist/exports/next.js",
+                "default": "./dist/exports/next.js"
+            },
+            "./next-config": {
+                "types": "./dist/nextConfig.d.ts",
+                "import": "./dist/nextConfig.js",
+                "default": "./dist/nextConfig.js"
+            },
+            "./migrations": {
+                "types": "./dist/exports/migrations.d.ts",
+                "import": "./dist/exports/migrations.js",
+                "default": "./dist/exports/migrations.js"
+            },
+            "./showcase": {
+                "types": "./dist/exports/showcase.d.ts",
+                "import": "./dist/exports/showcase.js",
+                "default": "./dist/exports/showcase.js"
+            },
+            "./styles.css": "./dist/render/styles.css",
+            "./tokens.css": "./dist/render/tokens.css",
+            "./fonts.css": "./dist/render/fonts.css",
+            "./package.json": "./package.json"
+        },
+        "main": "./dist/index.js",
+        "types": "./dist/index.d.ts"
+    },
+    "engines": {
+        "node": ">=24.22.1"
+    },
+    "packageManager": "pnpm@11.9.0"
+}

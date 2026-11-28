@@ -1,0 +1,609 @@
+/*
+ * MtnCMS's admin theme: Payload's admin in MtnCMS's own colors, type and
+ * shapes. Loaded by the `AdminTheme` provider
+ * (./AdminTheme.tsx); MtnCMS's own components bring their own stylesheets.
+ *
+ * Almost all of it sets Payload's design tokens: the semantic colors
+ * (`--color-*`), type (`--text-*`), radii (`--radius-*`) and component
+ * tokens (`--button-height`, `--field-*`). The few rules on Payload's class
+ * names are for what no token reaches (the sidebar's surface, the header's
+ * size, MtnCMS's mark in the breadcrumbs) and are safe to lose in an upgrade.
+ *
+ * The `--mtn-admin-*` tokens are the theme's own palette, which the rest is
+ * made from; a site restyles the admin by setting them in its custom.css.
+ *
+ * Everything sits in `@layer payload`, which Payload orders after its own
+ * `payload-default`, so it wins whatever the specificity, while a site's
+ * unlayered custom.css wins over it. A later layer also wins over Payload's
+ * dark theme, so every color is set again for `[data-theme='dark']`: the
+ * dark admin, and the dark menus Payload shows in the light one. Colors are
+ * left as Payload's own with "Increase contrast" on
+ * (`[data-enhanced-contrast]`).
+ */
+
+/* Fixes the order even if this file loads before Payload's styles. */
+@layer payload-default, payload;
+
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource/montserrat/700.css";
+
+@layer payload {
+    :root {
+        /* The light palette */
+        --mtn-admin-canvas: oklch(0.972 0.003 229);
+        --mtn-admin-background: oklch(1 0 0);
+        --mtn-admin-foreground: oklch(0.217 0.038 250);
+        --mtn-admin-muted: oklch(0.956 0.004 237);
+        --mtn-admin-muted-foreground: oklch(0.522 0.031 252);
+        --mtn-admin-accent: oklch(0.938 0.007 248);
+        --mtn-admin-border: oklch(0.913 0.009 243);
+        --mtn-admin-input: oklch(0.913 0.009 243);
+        --mtn-admin-primary: oklch(0.62 0.21 250);
+        --mtn-admin-on-primary: oklch(1 0 0);
+        --mtn-admin-ring: oklch(0.62 0.21 250);
+        --mtn-admin-destructive: oklch(0.577 0.245 27.325);
+        --mtn-admin-success: oklch(0.596 0.145 163.225);
+        --mtn-admin-menu: oklch(0.205 0.014 252);
+        --mtn-admin-sidebar: var(--mtn-admin-canvas);
+        --mtn-admin-sidebar-accent: var(--mtn-admin-accent);
+        --mtn-admin-heading-font: "Montserrat", var(--font-body);
+        --mtn-admin-radius: 0.875rem;
+        /* MtnCMS's mark, in place of "Dashboard" in the breadcrumbs */
+        --mtn-admin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cdefs%3E%3CradialGradient id='b' cx='211.371' cy='454.058' r='695.397' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233478f6'/%3E%3Cstop offset='1' stop-color='%2353b6f9'/%3E%3C/radialGradient%3E%3CclipPath id='a'%3E%3Crect width='592' height='592' x='24' y='24' rx='110'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='none' stroke='url(%23b)' stroke-linejoin='round' stroke-width='48' d='M561.827 408.549 384.877 13.093C381.452 5.335 374.306.457 366.518.56c-7.78.192-14.768 5.33-17.957 13.205L276.393 191.77s-.554 1.326-1.03 1.318c-.582-.01-1.522-1.28-1.522-1.28l-57.439-72.41c-4.136-5.113-10.162-7.836-16.343-7.385-6.135.38-11.78 3.84-15.334 9.4L3.135 405.639c-4.332 6.744-4.953 15.59-1.614 22.996 3.338 7.407 10.09 12.163 17.554 12.365h524.593c6.97.015 13.455-3.962 17.15-10.519 3.77-6.612 4.152-14.928 1.009-21.932Z' transform='translate(52 220)'/%3E%3C/g%3E%3Crect width='592' height='592' x='24' y='24' fill='none' stroke='%230b0d12' stroke-width='48' rx='110'/%3E%3Cg fill='%230b0d12'%3E%3Ccircle cx='128' cy='128' r='26'/%3E%3Ccircle cx='204' cy='128' r='26'/%3E%3Ccircle cx='280' cy='128' r='26'/%3E%3C/g%3E%3C/svg%3E");
+
+        /*
+         * Type: Inter, as Payload names it but doesn't load, a step larger
+         * than Payload's throughout, so the body is 14px.
+         */
+        --text-body-family:
+            "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+            "Segoe UI", Roboto, sans-serif;
+        --text-heading-family: var(--text-body-family);
+
+        --text-body-small-font-size: 0.75rem;
+        --text-body-small-line-height: 1rem;
+        --text-body-small-bold-font-size: 0.75rem;
+        --text-body-small-bold-line-height: 1rem;
+        --text-body-small-paragraph-font-size: 0.75rem;
+        --text-body-small-paragraph-line-height: 1.125rem;
+
+        --text-body-medium-font-size: 0.875rem;
+        --text-body-medium-line-height: 1.25rem;
+        --text-body-medium-letter-spacing: 0;
+        --text-body-medium-bold-font-size: 0.875rem;
+        --text-body-medium-bold-line-height: 1.25rem;
+        --text-body-medium-bold-letter-spacing: 0;
+        --text-body-medium-paragraph-font-size: 0.875rem;
+        --text-body-medium-paragraph-line-height: 1.375rem;
+
+        --text-body-large-font-size: 1rem;
+        --text-body-large-line-height: 1.5rem;
+        --text-body-large-bold-font-size: 1rem;
+        --text-body-large-bold-line-height: 1.5rem;
+        --text-body-large-paragraph-font-size: 1rem;
+        --text-body-large-paragraph-line-height: 1.625rem;
+
+        --text-body-medium-bold-font-weight: 500;
+        --text-body-large-bold-font-weight: 500;
+
+        /* Shapes and sizes: 36px controls and soft corners */
+        --radius-small: 0.375rem;
+        --radius-chip: 0.375rem;
+        --radius-medium: calc(var(--mtn-admin-radius) - 0.25rem);
+        --radius-large: var(--mtn-admin-radius);
+
+        --button-height: 2rem;
+        --control-height: 2rem;
+        --field-min-height-large: 2.25rem;
+        --field-min-height-medium: 2rem;
+        --field-padding-inline: 0.75rem;
+
+        --accessibility-outline: var(--stroke-width-medium) solid
+            color-mix(in oklab, var(--mtn-admin-ring) 50%, transparent);
+    }
+
+    html[data-theme="dark"],
+    [data-theme="dark"] {
+        /* The dark palette: the same blue-grey, at night */
+        --mtn-admin-canvas: oklch(0.16 0.012 252);
+        --mtn-admin-background: oklch(0.16 0.012 252);
+        --mtn-admin-card: oklch(0.205 0.014 252);
+        --mtn-admin-foreground: oklch(0.985 0.003 252);
+        --mtn-admin-muted: oklch(0.205 0.014 252);
+        --mtn-admin-muted-foreground: oklch(0.72 0.016 252);
+        --mtn-admin-accent: oklch(0.27 0.016 252);
+        --mtn-admin-border: oklch(1 0 0 / 10%);
+        --mtn-admin-input: oklch(1 0 0 / 15%);
+        --mtn-admin-ring: oklch(0.71 0.17 235);
+        --mtn-admin-destructive: oklch(0.704 0.191 22.216);
+        --mtn-admin-success: oklch(0.696 0.17 162.48);
+        --mtn-admin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cdefs%3E%3CradialGradient id='b' cx='211.371' cy='454.058' r='695.397' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%233478f6'/%3E%3Cstop offset='1' stop-color='%2353b6f9'/%3E%3C/radialGradient%3E%3CclipPath id='a'%3E%3Crect width='592' height='592' x='24' y='24' rx='110'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23a)'%3E%3Cpath fill='none' stroke='url(%23b)' stroke-linejoin='round' stroke-width='48' d='M561.827 408.549 384.877 13.093C381.452 5.335 374.306.457 366.518.56c-7.78.192-14.768 5.33-17.957 13.205L276.393 191.77s-.554 1.326-1.03 1.318c-.582-.01-1.522-1.28-1.522-1.28l-57.439-72.41c-4.136-5.113-10.162-7.836-16.343-7.385-6.135.38-11.78 3.84-15.334 9.4L3.135 405.639c-4.332 6.744-4.953 15.59-1.614 22.996 3.338 7.407 10.09 12.163 17.554 12.365h524.593c6.97.015 13.455-3.962 17.15-10.519 3.77-6.612 4.152-14.928 1.009-21.932Z' transform='translate(52 220)'/%3E%3C/g%3E%3Crect width='592' height='592' x='24' y='24' fill='none' stroke='%23fafafa' stroke-width='48' rx='110'/%3E%3Cg fill='%23fafafa'%3E%3Ccircle cx='128' cy='128' r='26'/%3E%3Ccircle cx='204' cy='128' r='26'/%3E%3Ccircle cx='280' cy='128' r='26'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Payload's semantic colors, from the palette */
+    html:not([data-enhanced-contrast]),
+    html:not([data-enhanced-contrast]) [data-theme="dark"] {
+        --color-bg: var(--mtn-admin-background);
+        --color-bg-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 4%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 8%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-secondary: var(--mtn-admin-muted);
+        --color-bg-secondary-hover: var(--mtn-admin-accent);
+        --color-bg-secondary-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 6%,
+            var(--mtn-admin-accent)
+        );
+        --color-bg-tertiary: var(--mtn-admin-accent);
+        --color-bg-disabled: var(--mtn-admin-accent);
+        --color-bg-elevated: var(--mtn-admin-background);
+        --color-bg-menu: var(--mtn-admin-menu);
+        --color-bg-tooltip: var(--mtn-admin-menu);
+
+        --color-bg-inverse: var(--mtn-admin-foreground);
+        --color-bg-inverse-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 90%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-inverse-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 80%,
+            var(--mtn-admin-background)
+        );
+
+        --color-bg-transparent-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 6%,
+            transparent
+        );
+        --color-bg-transparent-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 10%,
+            transparent
+        );
+        --special-bg-hover-transparent: var(--color-bg-transparent-hover);
+
+        --color-bg-brand: var(--mtn-admin-primary);
+        --color-bg-brand-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 90%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-brand-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 85%,
+            black
+        );
+        --color-bg-brand-secondary: var(--color-bg-brand-pressed);
+        --color-bg-brand-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 10%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-brand-tertiary-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 16%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-info: var(--color-bg-brand-tertiary);
+
+        --color-bg-selected: var(--color-bg-brand-tertiary);
+        --color-bg-selected-hover: var(--color-bg-brand-tertiary-hover);
+        --color-bg-selected-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 22%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-selected-strong: var(--color-bg-brand);
+        --color-bg-selected-strong-hover: var(--color-bg-brand-hover);
+        --color-bg-selected-strong-pressed: var(--color-bg-brand-pressed);
+
+        --color-bg-danger: var(--mtn-admin-destructive);
+        --color-bg-danger-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 90%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-danger-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 85%,
+            black
+        );
+        --color-bg-danger-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 10%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-danger-tertiary-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 16%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-danger-tertiary-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 22%,
+            var(--mtn-admin-background)
+        );
+
+        --color-bg-success: var(--mtn-admin-success);
+        --color-bg-success-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-success) 12%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-success-tertiary-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-success) 18%,
+            var(--mtn-admin-background)
+        );
+
+        --color-border: var(--mtn-admin-border);
+        --color-border-strong: var(--mtn-admin-foreground);
+        --color-border-disabled: var(--mtn-admin-border);
+        --color-border-brand: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 35%,
+            var(--mtn-admin-background)
+        );
+        --color-border-brand-strong: var(--mtn-admin-primary);
+        --color-border-selected: var(--mtn-admin-ring);
+        --color-border-selected-strong: var(--mtn-admin-ring);
+        --color-border-danger: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 35%,
+            var(--mtn-admin-background)
+        );
+        --color-border-danger-strong: var(--mtn-admin-destructive);
+        --special-border-translucent: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 12%,
+            transparent
+        );
+        --special-border-translucent-strong: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 22%,
+            transparent
+        );
+
+        --color-text: var(--mtn-admin-foreground);
+        --color-text-secondary: var(--mtn-admin-muted-foreground);
+        --color-text-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-muted-foreground) 70%,
+            var(--mtn-admin-background)
+        );
+        --color-text-disabled: var(--color-text-tertiary);
+        --color-text-brand: var(--mtn-admin-ring);
+        --color-text-brand-secondary: var(--mtn-admin-ring);
+        --color-text-selected: var(--mtn-admin-ring);
+        --color-text-onbrand: var(--mtn-admin-on-primary);
+        --color-text-danger: var(--mtn-admin-destructive);
+
+        --color-icon: var(--mtn-admin-foreground);
+        --color-icon-hover: var(--mtn-admin-foreground);
+        --color-icon-secondary: var(--mtn-admin-muted-foreground);
+        --color-icon-secondary-hover: var(--mtn-admin-foreground);
+        --color-icon-tertiary: var(--color-text-tertiary);
+        --color-icon-brand: var(--mtn-admin-ring);
+        --color-icon-selected: var(--mtn-admin-ring);
+        --color-icon-onbrand: var(--mtn-admin-on-primary);
+        --color-icon-danger: var(--mtn-admin-destructive);
+
+        --field-color-border: var(--mtn-admin-input);
+        --accessibility-focus-color: var(--mtn-admin-ring);
+    }
+
+    /* Payload's dark admin: cards and menus a step above the page */
+    html:not([data-enhanced-contrast])[data-theme="dark"],
+    html:not([data-enhanced-contrast]) [data-theme="dark"] {
+        --color-bg-secondary: var(--mtn-admin-card);
+        --color-bg-elevated: var(--mtn-admin-card);
+        --color-bg-menu: var(--mtn-admin-card);
+        --color-bg-tooltip: var(--mtn-admin-card);
+        --color-bg-disabled: color-mix(
+            in oklab,
+            var(--mtn-admin-foreground) 12%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-brand-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 85%,
+            white
+        );
+        --color-bg-brand-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 18%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-brand-tertiary-hover: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 26%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-selected-pressed: color-mix(
+            in oklab,
+            var(--mtn-admin-primary) 32%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-danger-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-destructive) 18%,
+            var(--mtn-admin-background)
+        );
+        --color-bg-success-tertiary: color-mix(
+            in oklab,
+            var(--mtn-admin-success) 18%,
+            var(--mtn-admin-background)
+        );
+        --special-border-translucent: oklch(1 0 0 / 15%);
+        --special-border-translucent-strong: oklch(1 0 0 / 25%);
+    }
+
+    /* Page titles in the heading face */
+    h1 {
+        font-family: var(--mtn-admin-heading-font);
+        font-weight: 700;
+    }
+
+    /* Buttons a little bolder, and outline buttons lifted */
+    .btn {
+        font-weight: 500;
+    }
+
+    .btn.btn--style-secondary {
+        box-shadow: 0 1px 2px 0 oklch(0 0 0 / 5%);
+    }
+
+    .btn--size-large {
+        height: var(--field-min-height-large);
+    }
+
+    /*
+     * A split button's menu half (Publish ▾) as tall as its button: Payload
+     * sizes it with spacers, which match only its own button heights.
+     */
+    .btn--withPopup:has(.btn--size-medium) .popup-button {
+        height: var(--button-height);
+    }
+
+    .btn--withPopup:has(.btn--size-large) .popup-button {
+        height: var(--field-min-height-large);
+    }
+
+    /*
+     * The list's ⋯ menu and table/grid toggle as tall as the buttons beside
+     * them: Payload sizes both with a spacer, which matches only its own
+     * button height.
+     */
+    .dots:not(.dots--no-background) {
+        width: var(--button-height);
+        height: var(--button-height);
+    }
+
+    .segmented-control__icon {
+        width: var(--control-height);
+        height: var(--control-height);
+    }
+
+    /*
+     * The live preview's toolbar, as tall as its controls (Payload caps it at
+     * its own 24px ones), and its width and height inputs wide enough for
+     * four digits.
+     */
+    .live-preview-toolbar {
+        max-height: none;
+    }
+
+    .toolbar-input .form-input {
+        width: calc(var(--spacer-4) * 2.75);
+    }
+
+    /* A focused input gets a soft ring beside its blue border. */
+    .form-input:focus:not(:read-only),
+    .form-input-group:focus-within {
+        box-shadow: 0 0 0 3px
+            color-mix(in oklab, var(--mtn-admin-ring) 30%, transparent);
+    }
+
+    /*
+     * The sidebar: on the canvas, with its links in rounded rows that grey
+     * on hover and stay grey for the current page.
+     */
+    .nav,
+    .nav__header {
+        background-color: var(--mtn-admin-sidebar);
+    }
+
+    a.nav__link:not(.nav__link--selected):hover::before,
+    .nav__link--selected::before {
+        background: var(--mtn-admin-sidebar-accent);
+    }
+
+    .nav__link--selected {
+        font-weight: 500;
+    }
+
+    /* As tall as the bar beside it, so the two line up. */
+    .nav__header {
+        min-height: var(--app-header-height, auto);
+    }
+
+    /*
+     * A checkbox centred on its label's first line: Payload's margin centres
+     * it on its own 16px line, and the theme's is taller.
+     */
+    .checkbox-input__input {
+        margin-block: calc(
+            var(--spacer-1) +
+                (var(--text-body-medium-line-height) - var(--spacer-3)) / 2
+        );
+    }
+
+    /*
+     * An unchecked checkbox white with a border, rather than Payload's grey
+     * fill, which reads as disabled. Checked and disabled boxes keep
+     * Payload's look.
+     */
+    .checkbox-input__control:not(:checked, :indeterminate, :disabled)
+        + .checkbox-input__visuals {
+        --checkbox-bg: var(--field-color-bg);
+        box-shadow: 0 1px 2px 0 oklch(0 0 0 / 5%);
+    }
+
+    .checkbox-input__control:not(:checked, :indeterminate, :disabled):hover
+        + .checkbox-input__visuals {
+        --checkbox-bg: var(--color-bg-hover);
+    }
+
+    .checkbox-input__control:not(:checked, :indeterminate, :disabled):active
+        + .checkbox-input__visuals {
+        --checkbox-bg: var(--color-bg-pressed);
+    }
+
+    /* Status badges in lists and on the dashboard, roomy */
+    .status-cell,
+    .activity-status-pill {
+        padding: 0.125rem var(--spacer-2);
+        font-weight: 500;
+    }
+
+    /* The same badge elsewhere: the SEO fields' status, the versions' labels */
+    .pill--size-small {
+        --pill-padding-block: 0.125rem;
+        --pill-padding-inline-start: var(--spacer-2);
+        --pill-padding-inline-end: var(--spacer-2);
+        font-weight: 500;
+    }
+
+    /*
+     * The error badge with its message ("1 error", on a collapsible or a
+     * block), as roomy. A bare count keeps Payload's round dot.
+     */
+    .error-pill:not(.error-pill--fixed-width) {
+        height: auto;
+        padding: 0.125rem var(--spacer-2);
+        font-weight: 500;
+    }
+
+    /*
+     * The bar at the top, a size up from Payload's: its buttons 36px
+     * tall, the breadcrumbs, menu and language picker to match.
+     */
+    .app-header {
+        --button-height: 2.25rem;
+    }
+
+    .app-header .step-nav {
+        font-size: var(--text-body-large-font-size);
+        line-height: var(--text-body-large-line-height);
+    }
+
+    .app-header .step-nav__item:not(.btn):not(:has(.btn)) {
+        padding-inline: var(--spacer-2-5);
+    }
+
+    .app-header__sidebar-toggle .icon--sidebar,
+    .sidebar-toggle .icon--sidebar {
+        width: 1.25rem;
+        height: auto;
+    }
+
+    /* The sidebar's own toggle, on the sidebar's surface rather than white */
+    .nav .sidebar-toggle {
+        width: 2.25rem;
+        height: 2.25rem;
+        background: transparent;
+
+        &:hover,
+        &:active {
+            background: var(--mtn-admin-sidebar-accent);
+        }
+    }
+
+    .app-header .localizer .btn {
+        font-size: var(--text-body-large-font-size);
+        line-height: var(--text-body-large-line-height);
+    }
+
+    .app-header .localizer .icon--language {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+
+    /*
+     * On a narrow screen Payload wraps the header, putting the language
+     * picker on a line of its own under the breadcrumbs. Keep it on one
+     * line instead, the breadcrumbs truncating, and show the language's
+     * code ("en") rather than its name (`--mtn-admin-locale-code`, from
+     * AdminTheme). Payload's breakpoint.
+     */
+    @media (max-width: 768px) {
+        .app-header__wrapper {
+            align-items: center;
+        }
+
+        .app-header__controls-wrapper {
+            flex-wrap: nowrap;
+        }
+
+        .app-header__step-nav-wrapper {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .app-header .localizer__button-content {
+            font-size: 0;
+        }
+
+        .app-header .localizer__button-content::before {
+            content: var(--mtn-admin-locale-code, "");
+            font-size: var(--text-body-large-font-size);
+        }
+    }
+
+    /*
+     * MtnCMS's mark in place of the first breadcrumb's "Dashboard". The word
+     * stays, hidden, as the link's name. Only the link: on the dashboard,
+     * the first breadcrumb is its menu.
+     */
+    .step-nav a.step-nav__first {
+        flex: none;
+        justify-content: center;
+        width: var(--button-height);
+        max-width: none;
+        padding: 0;
+    }
+
+    .step-nav a.step-nav__first::before {
+        content: "";
+        width: 1.375rem;
+        height: 1.375rem;
+        background: var(--mtn-admin-mark) center / contain no-repeat;
+    }
+
+    .step-nav a.step-nav__first .btn__content {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /*
+     * Payload takes the top padding off a group that follows another, but
+     * in a collapsible it still draws the divider in that padding, through
+     * the group's title.
+     */
+    .group-field--within-collapsible + .group-field--within-collapsible {
+        padding-top: var(--spacer-5);
+    }
+}
