@@ -73,7 +73,14 @@ jobs:
         permissions:
             contents: write
         steps:
+            - name: Checkout code
+              uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+            # The version's section of CHANGELOG.md: what a site does to upgrade.
+            - name: Release notes
+              run: .github/release-notes.sh CHANGELOG.md "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+
             - name: Create release
               uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
               with:
-                  generate_release_notes: true
+                  body_path: ${{ runner.temp }}/notes.md

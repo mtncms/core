@@ -8,3 +8,10 @@ allowBuilds:
 # until the packages that bring them in update.
 overrides:
     "dompurify@<3.4.16": "^3.4.16"
+
+# Payload's reorder endpoint finds the neighbouring document without the
+# request, so on a deployment serving several resorts the resort guard
+# can't place it and refuses the reorder. Remove once Payload passes `req`
+# there (`src/leak.test.ts`'s reorder test checks).
+patchedDependencies:
+    payload@4.0.0-beta.12: patches/payload@4.0.0-beta.12.patch
