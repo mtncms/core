@@ -9,7 +9,7 @@ on:
 jobs:
     build-test:
         name: Build & Test
-        if: github.repository == 'mtncms/core'
+        if: github.repository == 'mtncms/mtncms-core'
         uses: ./.github/workflows/ci.yml
 
     npm:
@@ -53,12 +53,7 @@ jobs:
             - name: Pack
               run: pnpm pack --pack-destination "$RUNNER_TEMP/pack"
 
-            # Only for the first publish: npm can't trust a publisher for a
-            # package that doesn't exist yet. npm tries OIDC first, so once
-            # trusted publishing is set up this is unused; remove it then.
             - name: Publish
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: |
                   if npm view "@mtncms/core@${GITHUB_REF_NAME}" version >/dev/null 2>&1; then
                     echo "@mtncms/core@${GITHUB_REF_NAME} is already on npm, skipping"

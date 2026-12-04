@@ -1071,8 +1071,9 @@
         padding-block: 0;
     }
 
-    /* The photo is wider than the page's content: edge to edge until the
-       window is wider than it, then rounded, on the band's color. */
+    /* The photo is wider than the page's content, and rounded, with some of
+       the band's color always beside it. On smaller screens it's edge to
+       edge. */
     .mtn-band > .mtn-hero--image {
         width: 100%;
         max-width: 1440px;
@@ -1080,30 +1081,29 @@
         overflow: hidden;
     }
 
-    /* The band's own width, not the viewport's, which counts a
-       scrollbar: rounded exactly when there's band color beside it. */
-    @container mtn-hero-band (width > 1440px) {
+    @media (min-width: 900px) {
         .mtn-band > .mtn-hero--image {
+            width: calc(100% - 2 * var(--mtn-space-5));
             border-radius: var(--mtn-radius-lg);
         }
     }
 
     .mtn-band:has(> .mtn-hero--image) {
-        container: mtn-hero-band / inline-size;
         padding-block: 0 var(--mtn-gutter);
     }
 
-    /* A page header's band color shows below its photo only when it shows
-       beside it too; edge to edge, the photo ends the band. The space is
-       the photo's margin so the band's width can decide it. */
-    .mtn-band:has(> .mtn-hero--header.mtn-hero--image) {
-        --mtn-hero-band-end: var(--mtn-gutter);
-        padding-bottom: 0;
+    /* As much below the photo as beside it */
+    @media (min-width: 900px) {
+        .mtn-band:has(> .mtn-hero--image) {
+            padding-bottom: var(--mtn-space-5);
+        }
     }
 
-    @container mtn-hero-band (width > 1440px) {
-        .mtn-band > .mtn-hero--header.mtn-hero--image {
-            margin-bottom: var(--mtn-hero-band-end);
+    /* A page header's band color shows below its photo only when it shows
+       beside it too; edge to edge, the photo ends the band. */
+    @media (max-width: 899px) {
+        .mtn-band:has(> .mtn-hero--header.mtn-hero--image) {
+            padding-bottom: 0;
         }
     }
 
@@ -1154,7 +1154,6 @@
         + .mtn-band[data-tone="palette-3"],
     .mtn-band[data-tone="palette-4"]:has(> .mtn-hero--image)
         + .mtn-band[data-tone="palette-4"] {
-        --mtn-hero-band-end: 0px;
         padding-bottom: calc(1.25 * var(--mtn-gutter));
     }
 
@@ -1769,11 +1768,10 @@
         }
     }
 
-    /* A card block's photo: a sign-up's or a booking
-       form's. Like a page header's in a band, the photo is as short as a
-       page header and edge to edge until the window is wider than it,
-       then rounded. The card rises over its bottom edge, inset from the
-       page's sides so the photo frames it. */
+    /* A card block's photo: a sign-up's or a booking form's. The photo is as
+       short as a page header's, and edge to edge until the window is wider
+       than it, then rounded. The card rises over its bottom edge, inset from
+       the page's sides so the photo frames it. */
 
     .mtn-block:has(> .mtn-image-card) {
         --mtn-image-card-overlap: clamp(56px, 9vw, 128px);

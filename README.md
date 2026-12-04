@@ -2,7 +2,7 @@
 
 MtnCMS: a website CMS for ski resorts, as a [Payload](https://payloadcms.com) plugin, connected to [MtnManager](https://mtnmanager.com). Live data such as lifts, runs, snow, and hours come from MtnManager. MtnCMS holds the editorial content around it: pages built from resort blocks, news, events, amenities, programs, jobs, navigation and site settings.
 
-**To build a site, start from [mtncms/site](https://github.com/mtncms/site)**, a Next.js + Payload site that uses this package, ready to deploy on Vercel or any Node server. Its README covers running, deploying and customizing a site. This repository is the package itself.
+**To build a site, start from [mtncms/mtncms-site](https://github.com/mtncms/mtncms-site)**, a Next.js + Payload site that uses this package, ready to deploy on Vercel or any Node server. Its README covers running, deploying and customizing a site. This repository is the package itself.
 
 ## What's in it
 

@@ -22,6 +22,10 @@ export async function down(args: MigrateDownArgs) {
 
 A site built by migrations won't start until its database has run every data move its version needs, so data is never dropped without warning.
 
+## 0.1.1
+
+- **Vercel Blob works by connecting a public store to the project**, with no read-write token, and no longer leaves the admin blank. The site now uses `BLOB_STORE_ID`, which Vercel sets, instead of `BLOB_READ_WRITE_TOKEN`, and a Vercel build stops with an explanation when uploads have nowhere to go. To upgrade, replace `@payloadcms/storage-vercel-blob` with `@payloadcms/plugin-cloud-storage` (same version) in the site's `package.json`, and in `src/storage.ts` pass `uploadStorage()` `blob: { storeId }` instead of `blob: { token }`. No migration is needed.
+
 ## 0.1.0
 
 Initial release

@@ -1,7 +1,8 @@
 import type { Config, Field, FieldHook } from "payload";
 import { describe, expect, it } from "vitest";
 
-import { uploadStorage } from "./storage.ts";
+import { defineMtnConfig } from "./config.ts";
+import { uploadStorage, type UploadStorageOptions } from "./storage.ts";
 
 const ACCOUNT = "aefb70f8-76d9-414f-8fc8-8ae847e3fead";
 
@@ -71,7 +72,41 @@ describe("uploadStorage", () => {
 
     it("refuses two places for uploads", () => {
         expect(() =>
-            uploadStorage({ blob: { token: "t" }, s3: { bucket: "b" } })
+            uploadStorage({ blob: { storeId: "s" }, s3: { bucket: "b" } })
         ).toThrow(/only one place/);
+    });
+});
+
+/** The admin's providers and listed components, for a site's storage. */
+async function adminComponents(storage: UploadStorageOptions) {
+    const { admin } = await defineMtnConfig({
+        resort: "demo",
+        secret: "a secret long enough for the storage test, 32+",
+        db: {
+            defaultIDType: "number",
+            init: () => {
+                throw new Error("No database here.");
+            },
+        } as unknown as Config["db"],
+        storage: uploadStorage(storage),
+        mtncms: { dataSource: null },
+    });
+    const providers = (admin.components.providers ?? []).map((provider) =>
+        typeof provider === "string" ? provider : provider && provider.path
+    );
+    return { providers, dependencies: Object.keys(admin.dependencies ?? {}) };
+}
+
+describe("the admin's import map", () => {
+    // Payload renders nothing for a provider that isn't in it, nor for the
+    // page within: the admin is blank.
+    it.each<[string, UploadStorageOptions]>([
+        ["Vercel Blob", { blob: { storeId: "store_abc" } }],
+        ["a bucket", { s3: { bucket: "uploads" } }],
+    ])("made without storage has %s's providers", async (_, storage) => {
+        const local = await adminComponents({});
+        const deployed = await adminComponents(storage);
+        const mapped = [...local.providers, ...local.dependencies];
+        expect(mapped).toEqual(expect.arrayContaining(deployed.providers));
     });
 });

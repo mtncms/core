@@ -1,8 +1,8 @@
 import { s3Storage } from "@payloadcms/storage-s3";
-import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import type { StorageAdapter } from "payload";
 
 import { mayUploadDirectly } from "./demo.ts";
+import { vercelBlobStorage } from "./vercelBlob.ts";
 
 /**
  * Each upload collection has its own folder in the bucket, as it does in
@@ -16,12 +16,13 @@ const FOLDERS = {
 
 export interface UploadStorageOptions {
     /**
-     * Vercel Blob, with the store's token (Vercel sets
-     * `BLOB_READ_WRITE_TOKEN` when one is connected to the project). Files
-     * are served from the store's CDN, and editors' browsers upload
-     * straight to it, past Vercel's 4.5 MB request limit.
+     * Vercel Blob, with the ID of a public store (Vercel sets
+     * `BLOB_STORE_ID` when one is connected to the project). The site signs
+     * in to it with the project's OIDC token. Files are served from the
+     * store's CDN, and editors' browsers upload straight to it, past
+     * Vercel's 4.5 MB request limit.
      */
-    blob?: { token: string };
+    blob?: { storeId: string };
     /**
      * An S3-compatible bucket: AWS S3, Cloudflare R2, Backblaze B2, MinIO.
      * Files are served through the site, or from `publicUrl` (a public
@@ -61,8 +62,9 @@ export interface UploadStorageOptions {
  * folders (`mediaDir`), which a serverless host's disk doesn't keep.
  *
  * Both adapters are always present, enabled or not, so the database
- * schema (each file's folder) and the admin's import map don't depend on
- * where a site keeps its files: moving to a bucket is no schema change.
+ * schema (each file's folder) doesn't depend on where a site keeps its
+ * files: moving to a bucket is no schema change. Nor does the admin's
+ * import map: neither adds a component to the admin.
  *
  * Fonts served from another domain (Vercel Blob or `publicUrl`) load only
  * when it sends CORS headers: browsers refuse a font from elsewhere
@@ -112,8 +114,8 @@ export function uploadStorage({
 
     return [
         vercelBlobStorage({
-            token: blob?.token,
-            clientUploads: { access: mayUploadDirectly },
+            storeId: blob?.storeId,
+            access: mayUploadDirectly,
             collections: {
                 images: blobCollection(FOLDERS.images),
                 documents: blobCollection(FOLDERS.documents),
